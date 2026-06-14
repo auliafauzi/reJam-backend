@@ -1,0 +1,155 @@
+from rest_framework import status
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.authtoken.models import Token
+
+from .serializers import (
+    SignupSerializer,
+    LoginSerializer,
+    UserSerializer,
+    OnboardingStep2Serializer,
+    OnboardingStep3Serializer,
+    OnboardingStep4Serializer,
+    OnboardingStep5Serializer,
+    OnboardingStep6Serializer,
+)
+
+
+# ── AUTH ───────────────────────────────────────────────────────────────────────
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def signup(request):
+    """Step 1: create account. Returns token + user so the frontend can
+    immediately call the step-2…6 endpoints without a separate login."""
+    serializer = SignupSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    user = serializer.save()
+    token, _ = Token.objects.get_or_create(user=user)
+    return Response(
+        {"token": token.key, "user": UserSerializer(user).data},
+        status=status.HTTP_201_CREATED,
+    )
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def login(request):
+    serializer = LoginSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    user = serializer.validated_data["user"]
+    token, _ = Token.objects.get_or_create(user=user)
+    return Response({"token": token.key, "user": UserSerializer(user).data})
+
+
+@api_view(["GET", "PATCH"])
+@permission_classes([IsAuthenticated])
+def me(request):
+    if request.method == "GET":
+        return Response(UserSerializer(request.user).data)
+
+    serializer = UserSerializer(request.user, data=request.data, partial=True)
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response(serializer.data)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def logout(request):
+    request.user.auth_token.delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# ── ONBOARDING STEPS ──────────────────────────────────────────────────────────
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def onboarding_step2(request):
+    """Instruments & genres.
+
+    Expected payload:
+    {
+        "alatmusik": ["Gitar", "Bass"],
+        "alatmusik_utama": "Gitar",
+        "genre": ["Indie rock", "Jazz"],
+        "genre_utama": "Indie rock"
+    }
+    """
+    serializer = OnboardingStep2Serializer(
+        request.user, data=request.data, partial=False
+    )
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response(UserSerializer(request.user).data)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def onboarding_step3(request):
+    """Performance experience quiz.
+
+    Expected payload: { "answer": "a" | "b" | "c" }
+      a → pernah tampil di tempat publik
+      b → pernah tampil di acara komunitas
+      c → belum pernah tampil
+    """
+    serializer = OnboardingStep3Serializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    serializer.update(request.user, serializer.validated_data)
+    return Response(UserSerializer(request.user).data)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def onboarding_step4(request):
+    """Skill level quiz.
+
+    Expected payload: { "answer": "a" | "b" | "c" }
+      a → advanced  (jamming via feeling, instant key change)
+      b → intermediate (comfortable after practice)
+      c → beginner  (still learning basics)
+    """
+    serializer = OnboardingStep4Serializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    serializer.update(request.user, serializer.validated_data)
+    return Response(UserSerializer(request.user).data)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def onboarding_step5(request):
+    """Location preferences (up to 2 locations).
+
+    Expected payload:
+    {
+        "kota": "Jakarta",
+        "kecamatan": "Kebayoran Baru",
+        "direct_access": true,
+        "kota2": "Bandung",        // optional
+        "kecamatan2": "Dago",      // optional
+        "direct_access2": false    // optional
+    }
+    """
+    serializer = OnboardingStep5Serializer(
+        request.user, data=request.data, partial=True
+    )
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response(UserSerializer(request.user).data)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def onboarding_step6(request):
+    """Stage name — final onboarding step. Sets onboarding_complete=True.
+
+    Expected payload: { "nama_panggung": "The Rocker" }
+    """
+    serializer = OnboardingStep6Serializer(
+        request.user, data=request.data, partial=False
+    )
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response(UserSerializer(request.user).data, status=status.HTTP_200_OK)

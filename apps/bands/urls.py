@@ -1,0 +1,9 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("", views.band_list, name="band-list"),
+    path("<uuid:band_id>/", views.band_detail, name="band-detail"),
+    path("<uuid:band_id>/invite/", views.invite_user, name="band-invite"),
+    path("<uuid:band_id>/conversation/", views.get_conversation, name="band-conversation"),
+]

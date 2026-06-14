@@ -1,0 +1,164 @@
+# BandJam Backend — Django
+
+REST API for the BandJam app built with Django + Django REST Framework + PostgreSQL.
+
+## Stack
+
+| Layer      | Tech                          |
+|------------|-------------------------------|
+| Language   | Python 3.12                   |
+| Framework  | Django 5.0 + DRF 3.15        |
+| Database   | PostgreSQL 16                 |
+| Auth       | DRF Token Authentication      |
+| Server     | Gunicorn                      |
+| Container  | Docker + docker-compose       |
+
+---
+
+## Project Structure
+
+```
+bandjam-django/
+├── bandjam/
+│   ├── settings/
+│   │   ├── base.py          # Shared settings
+│   │   ├── development.py   # Local dev (DEBUG=True)
+│   │   └── production.py    # Production (DEBUG=False)
+│   ├── urls.py
+│   └── wsgi.py
+├── apps/
+│   ├── users/               # Custom User model + auth
+│   ├── bands/               # Band, Membership, Song
+│   └── messaging/           # Message model
+├── requirements.txt
+├── Dockerfile
+└── docker-compose.yml
+```
+
+---
+
+## Quick Start (Docker)
+
+```bash
+cp .env.example .env
+docker compose up --build
+# API running at http://localhost:8000
+# Admin panel at http://localhost:8000/admin/
+```
+
+---
+
+## Local Dev (without Docker)
+
+```bash
+# Requires Python 3.12+ and a running PostgreSQL instance
+
+python -m venv venv
+source venv/bin/activate       # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+
+cp .env.example .env           # Fill in your DB credentials
+
+python manage.py migrate
+python manage.py seed          # Seeds David + 3 bands + messages
+python manage.py runserver
+```
+
+---
+
+## Django Admin Panel
+
+Visit `http://localhost:8000/admin/` and create a superuser first:
+
+```bash
+python manage.py createsuperuser
+```
+
+From the admin panel you can:
+- **Manage bands** — create, edit, delete bands and their songlists
+- **Manage users** — view all users, reset passwords
+- **Manage memberships** — change roles (Invited / Member / Admin / Declined)
+- **View messages** — read all chat history per band
+
+---
+
+## API Reference
+
+All endpoints (except signup/login) require:
+```
+Authorization: Token <your-token>
+```
+
+### Auth
+
+| Method | Path               | Body                          | Description     |
+|--------|--------------------|-------------------------------|-----------------|
+| POST   | /api/auth/signup/  | username, email, password     | Create account  |
+| POST   | /api/auth/login/   | username, password            | Get token       |
+| POST   | /api/auth/logout/  | —                             | Delete token    |
+| GET    | /api/auth/me/      | —                             | Get my profile  |
+| PATCH  | /api/auth/me/      | username, avatar_color        | Update profile  |
+
+### Bands
+
+| Method | Path                              | Description                     |
+|--------|-----------------------------------|---------------------------------|
+| GET    | /api/bands/                       | List all bands (+ unread count) |
+| POST   | /api/bands/                       | Create a band                   |
+| GET    | /api/bands/:id/                   | Get band details                |
+| PATCH  | /api/bands/:id/                   | Update band                     |
+| DELETE | /api/bands/:id/                   | Delete band                     |
+| POST   | /api/bands/:id/invite/            | Invite a user                   |
+| PATCH  | /api/bands/:id/membership/        | Update my membership            |
+| POST   | /api/bands/:id/songs/             | Add a song                      |
+| DELETE | /api/bands/:id/songs/:song_id/    | Remove a song                   |
+
+### Messages
+
+| Method | Path                              | Description                |
+|--------|-----------------------------------|----------------------------|
+| GET    | /api/messages/:band_id/           | Get messages for a band    |
+| POST   | /api/messages/:band_id/           | Send a message             |
+| DELETE | /api/messages/:band_id/:msg_id/   | Delete a message           |
+
+---
+
+## Deploying to Render (free tier)
+
+1. Push this folder to a GitHub repository
+2. Go to [render.com](https://render.com) → New → **Web Service**
+3. Connect your repo, set:
+   - **Build command**: `pip install -r requirements.txt && python manage.py collectstatic --noinput`
+   - **Start command**: `python manage.py migrate && gunicorn bandjam.wsgi:application`
+   - **Environment**: Python 3
+4. Add environment variables:
+   ```
+   DJANGO_ENV=production
+   DJANGO_SECRET_KEY=<generate a long random string>
+   DB_HOST=<your Render PostgreSQL host>
+   DB_NAME=bandjam
+   DB_USER=bandjam
+   DB_PASSWORD=<your password>
+   CORS_ALLOWED_ORIGINS=https://your-vercel-app.vercel.app
+   ALLOWED_HOSTS=your-render-app.onrender.com
+   ```
+5. Create a separate **PostgreSQL** service on Render and link the credentials above
+
+---
+
+## Connecting the Frontend
+
+Update `api.js` in your React app:
+
+```js
+const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+
+// After login, store the token:
+localStorage.setItem("token", data.token);
+
+// Add to every request:
+headers: {
+  "Content-Type": "application/json",
+  "Authorization": `Token ${localStorage.getItem("token")}`
+}
+```

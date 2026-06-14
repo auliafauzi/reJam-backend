@@ -1,0 +1,99 @@
+from rest_framework import status
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+
+from .models import Band, Conversation
+from .serializers import BandSerializer, BandWriteSerializer, ConversationSerializer
+from apps.messaging.models import Message
+
+
+# ── Bands ─────────────────────────────────────────────────────────────────────
+
+@api_view(["GET", "POST"])
+@permission_classes([IsAuthenticated])
+def band_list(request):
+    if request.method == "GET":
+        # Return bands where the current user has a conversation (inbox view)
+        band_ids = Conversation.objects.filter(user=request.user).values_list("band_id", flat=True)
+        bands = Band.objects.filter(id__in=band_ids).prefetch_related("conversations")
+        return Response(BandSerializer(bands, many=True, context={"request": request}).data)
+
+    serializer = BandWriteSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    band = serializer.save(admin=request.user)
+    return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
+
+
+@api_view(["GET", "PATCH", "DELETE"])
+@permission_classes([IsAuthenticated])
+def band_detail(request, band_id):
+    try:
+        band = Band.objects.get(pk=band_id)
+    except Band.DoesNotExist:
+        return Response({"error": "Band not found"}, status=404)
+
+    if request.method == "GET":
+        return Response(BandSerializer(band, context={"request": request}).data)
+
+    if request.method == "PATCH":
+        serializer = BandWriteSerializer(band, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(BandSerializer(band, context={"request": request}).data)
+
+    band.delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# ── Conversations (invite + open) ─────────────────────────────────────────────
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def invite_user(request, band_id):
+    """Band admin invites a user — creates a Conversation and seeds the opening messages."""
+    try:
+        band = Band.objects.get(pk=band_id)
+    except Band.DoesNotExist:
+        return Response({"error": "Band not found"}, status=404)
+
+    if band.admin != request.user:
+        return Response({"error": "Only the band admin can invite users."}, status=403)
+
+    user_id = request.data.get("user_id")
+    invited_role = request.data.get("invited_role", "")
+    opening_messages = request.data.get("opening_messages", [])
+
+    from apps.users.models import User
+    try:
+        invitee = User.objects.get(pk=user_id)
+    except User.DoesNotExist:
+        return Response({"error": "User not found"}, status=404)
+
+    conv, created = Conversation.objects.get_or_create(
+        band=band, user=invitee,
+        defaults={"invited_role": invited_role},
+    )
+
+    # Seed opening messages from band admin side
+    if created and opening_messages:
+        for text in opening_messages:
+            Message.objects.create(
+                conversation=conv,
+                sender=request.user,
+                from_band=True,
+                text=text,
+            )
+
+    return Response(ConversationSerializer(conv).data, status=status.HTTP_201_CREATED if created else 200)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def get_conversation(request, band_id):
+    """Get the conversation between the current user and a band."""
+    try:
+        conv = Conversation.objects.get(band_id=band_id, user=request.user)
+    except Conversation.DoesNotExist:
+        return Response({"error": "Conversation not found"}, status=404)
+    return Response(ConversationSerializer(conv).data)
