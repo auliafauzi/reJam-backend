@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -55,16 +56,28 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "bandjam.wsgi.application"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ.get("DB_NAME", "bandjam"),
-        "USER": os.environ.get("DB_USER", "bandjam"),
-        "PASSWORD": os.environ.get("DB_PASSWORD", "bandjam_secret"),
-        "HOST": os.environ.get("DB_HOST", "localhost"),
-        "PORT": os.environ.get("DB_PORT", "5432"),
+if os.environ.get("DATABASE_URL"):
+    # Used on Render/Neon — single connection string, e.g.
+    # postgresql://user:pass@host/dbname?sslmode=require
+    DATABASES = {
+        "default": dj_database_url.parse(
+            os.environ["DATABASE_URL"],
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
-}
+else:
+    # Used for local docker-compose development
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ.get("DB_NAME", "bandjam"),
+            "USER": os.environ.get("DB_USER", "bandjam"),
+            "PASSWORD": os.environ.get("DB_PASSWORD", "bandjam_secret"),
+            "HOST": os.environ.get("DB_HOST", "localhost"),
+            "PORT": os.environ.get("DB_PORT", "5432"),
+        }
+    }
 
 AUTH_USER_MODEL = "users.User"
 
