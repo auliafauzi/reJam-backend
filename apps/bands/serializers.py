@@ -82,6 +82,6 @@ class ConversationSerializer(serializers.ModelSerializer):
         model = Conversation
         fields = [
             "id", "band", "band_nama", "user", "user_nama",
-            "has_replied", "invited_role", "messages", "created_at",
+            "has_replied", "invited_role","status", "messages", "created_at",
         ]
         read_only_fields = ["id", "created_at"]

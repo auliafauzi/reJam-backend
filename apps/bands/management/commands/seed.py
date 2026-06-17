@@ -78,7 +78,7 @@ class Command(BaseCommand):
         ballads, _ = Band.objects.get_or_create(
             nama="The Ballads",
             defaults={
-                "genre": "Pop/Rock",
+                "genre": ["Pop", "Rock"],
                 "kota": "Jakarta Selatan",
                 "kecamatan": "Blok M",
                 "level": "intermediate",
@@ -92,7 +92,7 @@ class Command(BaseCommand):
         tiger, _ = Band.objects.get_or_create(
             nama="Flying Tiger",
             defaults={
-                "genre": "Indie Rock",
+                "genre": ["Indie Rock"],
                 "kota": "Jakarta Selatan",
                 "kecamatan": "Kemang",
                 "level": "intermediate",
@@ -105,7 +105,7 @@ class Command(BaseCommand):
         silhoutte, _ = Band.objects.get_or_create(
             nama="Silhoutte",
             defaults={
-                "genre": "Jazz Fusion",
+                "genre": ["Jazz", "Fusion"],
                 "kota": "Jakarta Pusat",
                 "kecamatan": "Menteng",
                 "level": "advanced",

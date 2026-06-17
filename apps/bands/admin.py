@@ -1,12 +1,37 @@
 from django.contrib import admin
-from .models import Band, Conversation
+from django import forms
+from .models import Band, Conversation, MessageTemplate
+
+
+class BandAdminForm(forms.ModelForm):
+    genre = forms.CharField(
+        help_text='Pisahkan dengan koma. Contoh: Akustik, Jazz, Pop',
+        widget=forms.TextInput(attrs={'placeholder': 'Akustik, Jazz, Pop'}),
+        required=False,
+    )
+
+    class Meta:
+        model = Band
+        fields = '__all__'
+
+    def clean_genre(self):
+        raw = self.cleaned_data.get('genre', '')
+        if isinstance(raw, list):
+            return raw
+        return [g.strip() for g in raw.split(',') if g.strip()]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and self.instance.pk:
+            self.initial['genre'] = ', '.join(self.instance.genre or [])
 
 
 @admin.register(Band)
 class BandAdmin(admin.ModelAdmin):
-    list_display  = ["nama", "genre", "kota", "kecamatan", "level", "admin", "created_at"]
+    form = BandAdminForm
+    list_display = ["nama", "genre", "kota", "kecamatan", "level", "admin", "created_at"]
     search_fields = ["nama", "genre", "kota"]
-    list_filter   = ["genre", "level"]
+    list_filter = ["level"]
     autocomplete_fields = ["vokalis", "gitaris", "bassist", "drummer", "admin"]
     fieldsets = (
         ("Info", {"fields": ("nama", "genre", "kota", "kecamatan", "level", "admin")}),
@@ -18,7 +43,14 @@ class BandAdmin(admin.ModelAdmin):
 
 @admin.register(Conversation)
 class ConversationAdmin(admin.ModelAdmin):
-    list_display  = ["band", "user", "invited_role", "has_replied", "created_at"]
-    list_filter   = ["has_replied", "band"]
+    list_display = ["band", "user", "invited_role", "status", "has_replied", "created_at"]
+    list_filter = ["has_replied", "status", "band"]
     search_fields = ["band__nama", "user__username", "user__nama_panggung"]
     readonly_fields = ["created_at", "updated_at"]
+
+
+@admin.register(MessageTemplate)
+class MessageTemplateAdmin(admin.ModelAdmin):
+    list_display = ["scenario", "order", "content"]
+    list_editable = ["order", "content"]
+    ordering = ["scenario", "order"]

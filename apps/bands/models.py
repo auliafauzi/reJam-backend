@@ -13,7 +13,7 @@ class Band(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     nama = models.CharField(max_length=100)
-    genre = models.CharField(max_length=100)
+    genre = ArrayField(models.CharField(max_length=50), default=list, blank=True)
     kota = models.CharField(max_length=100, blank=True, default="")
     kecamatan = models.CharField(max_length=100, blank=True, default="")
     level = models.CharField(max_length=15, choices=Level.choices, blank=True, default="")
@@ -65,6 +65,13 @@ class Conversation(models.Model):
     A 1-on-1 conversation between a band (represented by its admin)
     and a specific user. Each (band, user) pair has exactly one conversation.
     """
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        ACCEPTED = "accepted", "Accepted"
+        DECLINED = "declined", "Declined"
+        NEGOTIATING = "negotiating", "Negotiating"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     band = models.ForeignKey(Band, on_delete=models.CASCADE, related_name="conversations")
     user = models.ForeignKey(
@@ -74,6 +81,11 @@ class Conversation(models.Model):
     has_replied = models.BooleanField(default=False)
     # Role the band is inviting this user for
     invited_role = models.CharField(max_length=20, blank=True, default="")
+    status = models.CharField(
+        max_length=15,
+        choices=Status.choices,
+        default="pending",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -83,3 +95,19 @@ class Conversation(models.Model):
 
     def __str__(self):
         return f"{self.band.nama} ↔ {self.user}"
+
+class MessageTemplate(models.Model):
+    SCENARIO_CHOICES = [
+        ('invitation', 'Invitation'),
+    ]
+
+    scenario = models.CharField(max_length=50, choices=SCENARIO_CHOICES, default='invitation')
+    order = models.PositiveIntegerField(default=0)
+    content = models.TextField(help_text="Available placeholders: {nama_panggung}, {nama_band}, {role}, {kota}")
+
+    class Meta:
+        db_table = "message_templates"
+        ordering = ["scenario", "order"]
+
+    def __str__(self):
+        return f"[{self.scenario}] #{self.order}: {self.content[:50]}"
