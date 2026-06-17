@@ -17,10 +17,10 @@ class UserAdmin(BaseUserAdmin):
             "fields": ("alatmusik", "alatmusik_utama", "genre", "genre_utama", "level", "performance_experience"),
         }),
         ("Lokasi Utama", {
-            "fields": ("alamat", "kota", "kecamatan", "direct_access"),
+            "fields": ("alamat", "kota", "kecamatan"),
         }),
         ("Lokasi Kedua", {
-            "fields": ("alamat2", "kota2", "kecamatan2", "direct_access2"),
+            "fields": ("alamat2", "kota2", "kecamatan2"),
         }),
         ("Onboarding & Subscription", {
             "fields": ("onboarding_complete", "subscription", "payment", "discount"),

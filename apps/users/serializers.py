@@ -98,14 +98,12 @@ class OnboardingStep4Serializer(serializers.Serializer):
 
 class OnboardingStep5Serializer(serializers.ModelSerializer):
     """Step 5 — location (up to 2 locations)."""
-    direct_access = serializers.BooleanField(default=True)
-    direct_access2 = serializers.BooleanField(default=True)
 
     class Meta:
         model = User
         fields = [
-            "kota", "kecamatan", "direct_access",
-            "kota2", "kecamatan2", "direct_access2",
+            "kota", "kecamatan",
+            "kota2", "kecamatan2",
         ]
 
     def validate_kota(self, value):
@@ -142,8 +140,8 @@ class UserSerializer(serializers.ModelSerializer):
             "alatmusik", "alatmusik_utama",
             "genre", "genre_utama", "level",
             "performance_experience",
-            "alamat", "kota", "kecamatan", "direct_access",
-            "alamat2", "kota2", "kecamatan2", "direct_access2",
+            "alamat", "kota", "kecamatan",
+            "alamat2", "kota2", "kecamatan2",
             "onboarding_complete",
             "subscription", "payment", "discount",
             "date_joined",

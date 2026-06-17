@@ -52,13 +52,11 @@ class User(AbstractUser):
     alamat = models.TextField(blank=True, default="")
     kota = models.CharField(max_length=100, blank=True, default="")
     kecamatan = models.CharField(max_length=100, blank=True, default="")
-    direct_access = models.BooleanField(default=True)
 
     # Secondary location
     alamat2 = models.TextField(blank=True, default="")
     kota2 = models.CharField(max_length=100, blank=True, default="")
     kecamatan2 = models.CharField(max_length=100, blank=True, default="")
-    direct_access2 = models.BooleanField(default=True)
 
     # Onboarding completion flag
     onboarding_complete = models.BooleanField(default=False)
