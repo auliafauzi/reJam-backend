@@ -58,3 +58,26 @@ def message_delete(request, conversation_id, message_id):
 
     msg.delete()
     return Response(status=status.HTTP_204_NO_CONTENT)
+
+@api_view(["PATCH"])
+@permission_classes([IsAuthenticated])
+def update_conversation_status(request, conversation_id):
+    try:
+        conv = Conversation.objects.get(pk=conversation_id)
+    except Conversation.DoesNotExist:
+        return Response({"error": "Conversation not found"}, status=404)
+
+    # Only the invited user can update the status
+    if request.user != conv.user:
+        return Response({"error": "Forbidden"}, status=403)
+
+    status_value = request.data.get("status")
+    valid_statuses = ["accepted", "declined", "negotiating"]
+    if status_value not in valid_statuses:
+        return Response({"error": f"Invalid status. Choose from: {valid_statuses}"}, status=400)
+
+    conv.status = status_value
+    conv.save(update_fields=["status"])
+
+    from apps.bands.serializers import ConversationSerializer
+    return Response(ConversationSerializer(conv).data)
