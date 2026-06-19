@@ -14,7 +14,13 @@ from apps.messaging.models import Message
 @permission_classes([IsAuthenticated])
 def band_list(request):
     if request.method == "GET":
-        # Return bands where the current user has a conversation (inbox view)
+        if request.user.is_superuser:
+            # Superadmin sees all bands with all conversations
+            from .serializers import AdminBandSerializer
+            bands = Band.objects.all().prefetch_related("conversations__messages")
+            return Response(AdminBandSerializer(bands, many=True).data)
+
+        # Regular user sees their own inbox
         band_ids = Conversation.objects.filter(user=request.user).values_list("band_id", flat=True)
         bands = Band.objects.filter(id__in=band_ids).prefetch_related("conversations")
         return Response(BandSerializer(bands, many=True, context={"request": request}).data)

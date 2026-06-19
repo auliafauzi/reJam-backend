@@ -144,7 +144,7 @@ class UserSerializer(serializers.ModelSerializer):
             "alamat2", "kota2", "kecamatan2",
             "onboarding_complete",
             "subscription", "payment", "discount",
-            "date_joined",
+            "date_joined", "is_superuser",
         ]
         read_only_fields = ["id", "date_joined", "subscription", "payment", "discount"]
 

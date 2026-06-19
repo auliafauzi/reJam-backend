@@ -85,3 +85,32 @@ class ConversationSerializer(serializers.ModelSerializer):
             "has_replied", "invited_role","status", "messages", "created_at",
         ]
         read_only_fields = ["id", "created_at"]
+
+class AdminConversationSerializer(serializers.ModelSerializer):
+    from apps.messaging.serializers import MessageSerializer
+    user_nama = serializers.CharField(source="user.nama_panggung", read_only=True)
+    user_username = serializers.CharField(source="user.username", read_only=True)
+    unread_count = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Conversation
+        fields = [
+            "id", "user", "user_nama", "user_username",
+            "invited_role", "status", "has_replied",
+            "unread_count", "created_at",
+        ]
+
+    def get_unread_count(self, obj):
+        return obj.messages.filter(from_band=False).count()
+
+
+class AdminBandSerializer(serializers.ModelSerializer):
+    conversations = AdminConversationSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Band
+        fields = [
+            "id", "nama", "genre", "kota", "kecamatan",
+            "level", "rehersal_place", "rehersal_datetime",
+            "conversations",
+        ]
