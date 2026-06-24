@@ -110,3 +110,18 @@ def get_conversation(request, band_id):
     except Conversation.DoesNotExist:
         return Response({"error": "Conversation not found"}, status=404)
     return Response(ConversationSerializer(conv).data)
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def genre_list(request):
+    from .models import Genre
+    genres = Genre.objects.filter(is_active=True).values_list("name", flat=True)
+    return Response(list(genres))
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def instrument_list(request):
+    from .models import Instrument
+    instruments = Instrument.objects.filter(is_active=True).values_list("name", flat=True)
+    return Response(list(instruments))

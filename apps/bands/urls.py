@@ -6,4 +6,6 @@ urlpatterns = [
     path("<uuid:band_id>/", views.band_detail, name="band-detail"),
     path("<uuid:band_id>/invite/", views.invite_user, name="band-invite"),
     path("<uuid:band_id>/conversation/", views.get_conversation, name="band-conversation"),
+    path("genres/", views.genre_list, name="genre-list"),
+    path("instruments/", views.instrument_list, name="instrument-list"),
 ]

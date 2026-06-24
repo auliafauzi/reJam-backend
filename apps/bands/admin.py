@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django import forms
-from .models import Band, Conversation, MessageTemplate
+from .models import Band, Conversation, MessageTemplate, Genre, Instrument
 
 
 class BandAdminForm(forms.ModelForm):
@@ -54,3 +54,16 @@ class MessageTemplateAdmin(admin.ModelAdmin):
     list_display = ["scenario", "order", "content"]
     list_editable = ["order", "content"]
     ordering = ["scenario", "order"]
+
+@admin.register(Genre)
+class GenreAdmin(admin.ModelAdmin):
+    list_display = ["name", "is_active"]
+    list_editable = ["is_active"]
+    search_fields = ["name"]
+
+
+@admin.register(Instrument)
+class InstrumentAdmin(admin.ModelAdmin):
+    list_display = ["name", "is_active"]
+    list_editable = ["is_active"]
+    search_fields = ["name"]

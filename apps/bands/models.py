@@ -111,3 +111,26 @@ class MessageTemplate(models.Model):
 
     def __str__(self):
         return f"[{self.scenario}] #{self.order}: {self.content[:50]}"
+
+class Genre(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        db_table = "genres"
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+
+class Instrument(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        db_table = "instruments"
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name

@@ -1,6 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
-from apps.bands.models import Band, Conversation
+# from apps.bands.models import Band, Conversation
+from apps.bands.models import Band, Conversation, Genre, Instrument
 from apps.messaging.models import Message
 
 User = get_user_model()
@@ -10,6 +11,18 @@ class Command(BaseCommand):
     help = "Seed the database with sample BandJam data"
 
     def handle(self, *args, **options):
+        # ── Genres ────────────────────────────────────────────
+        genres = ["Indie Rock", "Jazz", "Funk", "Akustik", "Pop", "Metal", "Blues", "Rock", "Fusion"]
+        for genre_name in genres:
+            Genre.objects.get_or_create(name=genre_name, defaults={"is_active": True})
+        self.stdout.write(f"  Seeded {len(genres)} genres")
+
+        # ── Instruments ───────────────────────────────────────
+        instruments = ["Gitar", "Bass", "Drum", "Vokal", "Keyboard", "Saksofon", "Biola", "Perkusi"]
+        for instrument_name in instruments:
+            Instrument.objects.get_or_create(name=instrument_name, defaults={"is_active": True})
+        self.stdout.write(f"  Seeded {len(instruments)} instruments")
+
         # ── Users ─────────────────────────────────────────────
         david, created = User.objects.get_or_create(
             username="david",
