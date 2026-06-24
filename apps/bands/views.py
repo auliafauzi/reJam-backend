@@ -99,7 +99,14 @@ def invite_user(request, band_id):
 def get_conversation(request, band_id):
     """Get the conversation between the current user and a band."""
     try:
-        conv = Conversation.objects.get(band_id=band_id, user=request.user)
+        if request.user.is_superuser:
+            conv_id = request.query_params.get("conv_id")
+            if conv_id:
+                conv = Conversation.objects.get(pk=conv_id, band_id=band_id)
+            else:
+                conv = Conversation.objects.filter(band_id=band_id).first()
+        else:
+            conv = Conversation.objects.get(band_id=band_id, user=request.user)
     except Conversation.DoesNotExist:
         return Response({"error": "Conversation not found"}, status=404)
     return Response(ConversationSerializer(conv).data)
