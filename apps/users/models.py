@@ -12,9 +12,9 @@ class User(AbstractUser):
 
     class Level(models.TextChoices):
         BEGINNER = "beginner", "Beginner"
+        EARLY_INTERMEDIATE = "early_intermediate", "Early Intermediate"
         INTERMEDIATE = "intermediate", "Intermediate"
         ADVANCED = "advanced", "Advanced"
-        PROFESSIONAL = "professional", "Professional"
 
     class Subscription(models.TextChoices):
         FREE = "free", "Free"
@@ -40,7 +40,7 @@ class User(AbstractUser):
     alatmusik_utama = models.CharField(max_length=50, blank=True, default="")
     genre = ArrayField(models.CharField(max_length=50), default=list, blank=True)
     genre_utama = models.CharField(max_length=50, blank=True, default="")
-    level = models.CharField(max_length=15, choices=Level.choices, blank=True, default="")
+    level = models.CharField(max_length=20, choices=Level.choices, blank=True, default="")
     performance_experience = models.CharField(
         max_length=20,
         choices=PerformanceExperience.choices,

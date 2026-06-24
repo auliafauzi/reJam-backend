@@ -5,10 +5,16 @@ from .models import User
 
 # ── LEVEL MAPPING ──────────────────────────────────────────────────────────────
 # Maps the quiz2 answer values from the HTML (a/b/c) to User.Level choices.
-SKILL_LEVEL_MAP = {
-    "a": User.Level.ADVANCED,       # Jamming via feeling, instant key change
-    "b": User.Level.INTERMEDIATE,   # Comfortable after practice
-    "c": User.Level.BEGINNER,       # Still learning basics
+LEVEL_MATRIX = {
+    ("a", "a"): User.Level.ADVANCED,
+    ("b", "a"): User.Level.INTERMEDIATE,
+    ("c", "a"): User.Level.INTERMEDIATE,
+    ("a", "b"): User.Level.INTERMEDIATE,
+    ("b", "b"): User.Level.EARLY_INTERMEDIATE,
+    ("c", "b"): User.Level.EARLY_INTERMEDIATE,
+    ("a", "c"): User.Level.EARLY_INTERMEDIATE,
+    ("b", "c"): User.Level.BEGINNER,
+    ("c", "c"): User.Level.BEGINNER,
 }
 
 PERFORMANCE_MAP = {
@@ -138,8 +144,17 @@ class OnboardingStep2Serializer(serializers.ModelSerializer):
         return value
 
 
+# class OnboardingStep3Serializer(serializers.Serializer):
+#     """Step 3 — performance experience quiz (maps HTML answer a/b/c → model)."""
+#     answer = serializers.ChoiceField(choices=["a", "b", "c"])
+
+#     def update(self, instance, validated_data):
+#         instance.performance_experience = PERFORMANCE_MAP[validated_data["answer"]]
+#         instance.save(update_fields=["performance_experience"])
+#         return instance
+
 class OnboardingStep3Serializer(serializers.Serializer):
-    """Step 3 — performance experience quiz (maps HTML answer a/b/c → model)."""
+    """Step 3 — performance experience quiz (stores answer, level calculated in step 4)."""
     answer = serializers.ChoiceField(choices=["a", "b", "c"])
 
     def update(self, instance, validated_data):
@@ -147,16 +162,26 @@ class OnboardingStep3Serializer(serializers.Serializer):
         instance.save(update_fields=["performance_experience"])
         return instance
 
+# class OnboardingStep4Serializer(serializers.Serializer):
+#     """Step 4 — skill level quiz (maps HTML answer a/b/c → model)."""
+#     answer = serializers.ChoiceField(choices=["a", "b", "c"])
+
+#     def update(self, instance, validated_data):
+#         instance.level = SKILL_LEVEL_MAP[validated_data["answer"]]
+#         instance.save(update_fields=["level"])
+#         return instance
 
 class OnboardingStep4Serializer(serializers.Serializer):
-    """Step 4 — skill level quiz (maps HTML answer a/b/c → model)."""
-    answer = serializers.ChoiceField(choices=["a", "b", "c"])
+    """Step 4 — skill level quiz. Combines quiz1 + quiz2 to calculate level via matrix."""
+    quiz1 = serializers.ChoiceField(choices=["a", "b", "c"])
+    quiz2 = serializers.ChoiceField(choices=["a", "b", "c"])
 
     def update(self, instance, validated_data):
-        instance.level = SKILL_LEVEL_MAP[validated_data["answer"]]
+        quiz1 = validated_data["quiz1"]
+        quiz2 = validated_data["quiz2"]
+        instance.level = LEVEL_MATRIX.get((quiz1, quiz2), User.Level.BEGINNER)
         instance.save(update_fields=["level"])
         return instance
-
 
 class OnboardingStep5Serializer(serializers.ModelSerializer):
     """Step 5 — location (up to 2 locations)."""
