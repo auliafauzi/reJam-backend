@@ -16,8 +16,8 @@ def message_list(request, conversation_id):
     except Conversation.DoesNotExist:
         return Response({"error": "Conversation not found"}, status=404)
 
-    # Only the band admin or the invited user may access this conversation
-    if request.user != conv.user and request.user != conv.band.admin:
+    # Only the band admin, superuser, and the invited user may access this conversation
+    if request.user != conv.user and request.user != conv.band.admin and not request.user.is_superuser:
         return Response({"error": "Forbidden"}, status=403)
 
     if request.method == "GET":
@@ -29,7 +29,7 @@ def message_list(request, conversation_id):
     if not text:
         return Response({"error": "text is required"}, status=400)
 
-    from_band = request.user == conv.band.admin
+    from_band = request.user == conv.band.admin or request.user.is_superuser
 
     # Mark replied if it's the invited user's first message
     if not from_band and not conv.has_replied:

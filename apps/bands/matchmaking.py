@@ -1,5 +1,10 @@
 from .models import Conversation
 from apps.messaging.models import Message
+from django.contrib.auth import get_user_model
+
+
+User = get_user_model()
+superadmin = User.objects.filter(is_superuser=True).first()
 
 # Maps band role fields to instrument keywords users might have
 ROLE_INSTRUMENT_MAP = {
@@ -78,7 +83,7 @@ def send_invitation(band, user, role):
         )
         Message.objects.create(
             conversation=conv,
-            sender=band.admin,
+            sender=superadmin,
             from_band=True,
             text=text,
         )
