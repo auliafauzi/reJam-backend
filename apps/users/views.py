@@ -36,7 +36,8 @@ def signup(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def login(request):
-    serializer = LoginSerializer(data=request.data)
+    # serializer = LoginSerializer(data=request.data)
+    serializer = LoginSerializer(data={"identifier": request.data.get("identifier") or request.data.get("username"), "password": request.data.get("password")})
     serializer.is_valid(raise_exception=True)
     user = serializer.validated_data["user"]
     token, _ = Token.objects.get_or_create(user=user)
@@ -126,10 +127,8 @@ def onboarding_step5(request):
     {
         "kota": "Jakarta",
         "kecamatan": "Kebayoran Baru",
-        "direct_access": true,
         "kota2": "Bandung",        // optional
         "kecamatan2": "Dago",      // optional
-        "direct_access2": false    // optional
     }
     """
     serializer = OnboardingStep5Serializer(

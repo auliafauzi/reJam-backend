@@ -5,7 +5,7 @@ from .models import User
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
-    list_display = ("username", "nama", "nama_panggung", "gender", "level", "kota", "onboarding_complete","subscription","alatmusik", "alatmusik_utama", "genre", "genre_utama")
+    list_display = ("username", "nama", "email", "nama_panggung", "phone", "level", "kota", "onboarding_complete", "gender","subscription","alatmusik", "alatmusik_utama", "genre", "genre_utama")
     list_filter = ("gender", "level", "subscription", "onboarding_complete", "performance_experience")
     search_fields = ("username", "nama", "nama_panggung", "email", "phone")
 

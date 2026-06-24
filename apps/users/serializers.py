@@ -18,6 +18,26 @@ PERFORMANCE_MAP = {
 }
 
 
+# class SignupSerializer(serializers.ModelSerializer):
+#     """Step 1 — account creation."""
+#     password = serializers.CharField(write_only=True, min_length=6)
+#     phone = serializers.CharField(required=False, allow_blank=True, default="")
+
+#     class Meta:
+#         model = User
+#         fields = [
+#             "id", "username", "email", "password",
+#             "nama", "phone", "gender", "avatar_color",
+#         ]
+#         read_only_fields = ["id"]
+
+#     def create(self, validated_data):
+#         password = validated_data.pop("password")
+#         user = User(**validated_data)
+#         user.set_password(password)
+#         user.save()
+#         return user
+
 class SignupSerializer(serializers.ModelSerializer):
     """Step 1 — account creation."""
     password = serializers.CharField(write_only=True, min_length=6)
@@ -26,29 +46,71 @@ class SignupSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = [
-            "id", "username", "email", "password",
+            "id", "email", "password",
             "nama", "phone", "gender", "avatar_color",
         ]
         read_only_fields = ["id"]
 
+    def validate_email(self, value):
+        if User.objects.filter(email=value).exists():
+            raise serializers.ValidationError("Email ini sudah terdaftar.")
+        return value
+
     def create(self, validated_data):
         password = validated_data.pop("password")
+        # Use email as username to satisfy Django's AbstractUser requirement
+        validated_data["username"] = validated_data["email"]
         user = User(**validated_data)
         user.set_password(password)
         user.save()
         return user
 
+    def validate_phone(self, value):
+        if value and User.objects.filter(phone=value).exists():
+            raise serializers.ValidationError("Nomor telepon ini sudah terdaftar.")
+        return value
+
+# class LoginSerializer(serializers.Serializer):
+#     username = serializers.CharField()
+#     password = serializers.CharField(write_only=True)
+
+#     def validate(self, data):
+#         user = authenticate(username=data["username"], password=data["password"])
+#         if not user:
+#             raise serializers.ValidationError("Invalid credentials.")
+#         if not user.is_active:
+#             raise serializers.ValidationError("Account is disabled.")
+#         data["user"] = user
+#         return data
 
 class LoginSerializer(serializers.Serializer):
-    username = serializers.CharField()
+    identifier = serializers.CharField()  # email or phone
     password = serializers.CharField(write_only=True)
 
     def validate(self, data):
-        user = authenticate(username=data["username"], password=data["password"])
+        identifier = data["identifier"]
+        password = data["password"]
+
+        # Find user by email or phone
+        user = None
+        try:
+            user_obj = User.objects.get(email=identifier)
+            user = authenticate(username=user_obj.username, password=password)
+        except User.DoesNotExist:
+            pass
+
         if not user:
-            raise serializers.ValidationError("Invalid credentials.")
+            try:
+                user_obj = User.objects.get(phone=identifier)
+                user = authenticate(username=user_obj.username, password=password)
+            except User.DoesNotExist:
+                pass
+
+        if not user:
+            raise serializers.ValidationError("Email/nomor telepon atau kata sandi salah.")
         if not user.is_active:
-            raise serializers.ValidationError("Account is disabled.")
+            raise serializers.ValidationError("Akun ini telah dinonaktifkan.")
+
         data["user"] = user
         return data
 
@@ -135,7 +197,7 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = [
-            "id", "username", "email", "avatar_color",
+            "id", "email", "avatar_color",
             "nama", "phone", "gender", "nama_panggung",
             "alatmusik", "alatmusik_utama",
             "genre", "genre_utama", "level",
@@ -146,11 +208,26 @@ class UserSerializer(serializers.ModelSerializer):
             "subscription", "payment", "discount",
             "date_joined", "is_superuser",
         ]
-        read_only_fields = ["id", "date_joined", "subscription", "payment", "discount"]
+        read_only_fields = ["id", "email", "phone", "nama", "date_joined", "subscription", "payment", "discount", "is_superuser"]
+
+    def validate_email(self, value):
+        if User.objects.filter(email=value).exclude(pk=self.instance.pk).exists():
+            raise serializers.ValidationError("Email ini sudah digunakan akun lain.")
+        return value
+
+    def validate_phone(self, value):
+        if value and User.objects.filter(phone=value).exclude(pk=self.instance.pk).exists():
+            raise serializers.ValidationError("Nomor telepon ini sudah digunakan akun lain.")
+        return value
+
+    def update(self, instance, validated_data):
+        if 'email' in validated_data:
+            validated_data['username'] = validated_data['email']
+        return super().update(instance, validated_data)
 
 
 class UserBriefSerializer(serializers.ModelSerializer):
     """Lightweight serializer for embedding inside Band responses."""
     class Meta:
         model = User
-        fields = ["id", "username", "nama_panggung", "avatar_color", "alatmusik_utama", "level"]
+        fields = ["id", "nama_panggung", "avatar_color", "alatmusik_utama", "level"]
