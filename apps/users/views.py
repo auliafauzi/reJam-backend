@@ -12,6 +12,7 @@ from .serializers import (
     OnboardingStep3Serializer,
     OnboardingStep4Serializer,
     OnboardingStep5Serializer,
+    OnboardingStep5bSerializer, 
     OnboardingStep6Serializer,
 )
 
@@ -138,6 +139,15 @@ def onboarding_step5(request):
     serializer.save()
     return Response(UserSerializer(request.user).data)
 
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def onboarding_step5b(request):
+    serializer = OnboardingStep5bSerializer(
+        request.user, data=request.data, partial=True
+    )
+    serializer.is_valid(raise_exception=True)
+    user = serializer.save()
+    return Response(UserSerializer(user).data)
 
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])

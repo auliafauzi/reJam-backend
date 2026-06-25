@@ -58,6 +58,13 @@ class User(AbstractUser):
     kota2 = models.CharField(max_length=100, blank=True, default="")
     kecamatan2 = models.CharField(max_length=100, blank=True, default="")
 
+    # Rehearsal time preferences
+    rehearsal_preference = ArrayField(
+        models.CharField(max_length=50),
+        default=list,
+        blank=True
+        )
+
     # Onboarding completion flag
     onboarding_complete = models.BooleanField(default=False)
 

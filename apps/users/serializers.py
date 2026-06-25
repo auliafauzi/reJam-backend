@@ -198,6 +198,24 @@ class OnboardingStep5Serializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Kota wajib diisi.")
         return value
 
+class OnboardingStep5bSerializer(serializers.Serializer):
+    """Step 5b — rehearsal time preference."""
+    VALID_CHOICES = [
+        "weekdays_after_office",
+        "weekend_morning",
+        "weekend_evening",
+    ]
+    rehearsal_preference = serializers.ListField(
+        child=serializers.ChoiceField(choices=VALID_CHOICES),
+        min_length=1,
+        error_messages={"min_length": "Pilih minimal satu preferensi waktu latihan."}
+    )
+
+    def update(self, instance, validated_data):
+        instance.rehearsal_preference = validated_data["rehearsal_preference"]
+        instance.save(update_fields=["rehearsal_preference"])
+        return instance
+
 
 class OnboardingStep6Serializer(serializers.ModelSerializer):
     """Step 6 — stage name; also marks onboarding as complete."""
@@ -229,6 +247,7 @@ class UserSerializer(serializers.ModelSerializer):
             "performance_experience",
             "alamat", "kota", "kecamatan",
             "alamat2", "kota2", "kecamatan2",
+            "rehearsal_preference",
             "onboarding_complete",
             "subscription", "payment", "discount",
             "date_joined", "is_superuser",

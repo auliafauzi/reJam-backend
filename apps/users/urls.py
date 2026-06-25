@@ -13,5 +13,6 @@ urlpatterns = [
     path("onboarding/step3/", views.onboarding_step3, name="onboarding-step3"),
     path("onboarding/step4/", views.onboarding_step4, name="onboarding-step4"),
     path("onboarding/step5/", views.onboarding_step5, name="onboarding-step5"),
+    path("onboarding/step5b/", views.onboarding_step5b, name="onboarding-step5b"),
     path("onboarding/step6/", views.onboarding_step6, name="onboarding-step6"),
 ]

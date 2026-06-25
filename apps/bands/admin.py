@@ -36,7 +36,7 @@ class BandAdmin(admin.ModelAdmin):
     fieldsets = (
         ("Info", {"fields": ("nama", "genre", "kota", "kecamatan", "level", "admin")}),
         ("Members", {"fields": ("vokalis", "gitaris", "bassist", "drummer")}),
-        ("Rehearsal", {"fields": ("rehersal_place", "rehersal_datetime")}),
+        ("Rehearsal", {"fields": ("rehersal_place", "rehersal_datetime", "rehearsal_preference")}),
         ("Songlist", {"fields": ("songlist",)}),
     )
 

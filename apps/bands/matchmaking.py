@@ -49,6 +49,13 @@ def user_matches_band(user, band, vacant_roles):
     if band.kota.lower() not in user_kotas:
         return None
 
+    # Must share at least one rehearsal preference (skip if either has none set)
+    band_prefs = band.rehearsal_preference or []
+    user_prefs = user.rehearsal_preference or []
+    if band_prefs and user_prefs:
+        if not set(band_prefs) & set(user_prefs):
+            return None
+
     # Must fill at least one vacant role
     for role in vacant_roles:
         if user_matches_role(user, role):

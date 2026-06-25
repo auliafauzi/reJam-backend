@@ -39,6 +39,7 @@ class Band(models.Model):
     # Rehearsal
     rehersal_place = models.CharField(max_length=200, blank=True, default="")
     rehersal_datetime = models.DateTimeField(null=True, blank=True)
+    rehearsal_preference = ArrayField(models.CharField(max_length=50),default=list,blank=True)
 
     # Songlist stored as array of strings "Artist - Title"
     songlist = ArrayField(models.CharField(max_length=200), default=list, blank=True)

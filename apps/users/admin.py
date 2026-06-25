@@ -5,9 +5,9 @@ from .models import User
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
-    list_display = ("username", "nama", "email", "nama_panggung", "phone", "level", "kota", "onboarding_complete", "gender","subscription","alatmusik", "alatmusik_utama", "genre", "genre_utama")
-    list_filter = ("gender", "level", "subscription", "onboarding_complete", "performance_experience")
-    search_fields = ("username", "nama", "nama_panggung", "email", "phone")
+    list_display = ("username", "nama", "email", "nama_panggung", "phone", "level", "kota", "rehearsal_preference","onboarding_complete", "gender","subscription","alatmusik", "alatmusik_utama", "genre", "genre_utama")
+    list_filter = ("gender", "level", "subscription", "onboarding_complete", "performance_experience", "rehearsal_preference")
+    search_fields = ("username", "nama", "nama_panggung", "email", "phone", "rehearsal_preference")
 
     fieldsets = BaseUserAdmin.fieldsets + (
         ("Profile", {
@@ -24,6 +24,9 @@ class UserAdmin(BaseUserAdmin):
         }),
         ("Onboarding & Subscription", {
             "fields": ("onboarding_complete", "subscription", "payment", "discount"),
+        }),
+        ("Preferensi", {
+            "fields": ("rehearsal_preference",),
         }),
     )
 
