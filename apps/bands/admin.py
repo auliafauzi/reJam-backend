@@ -10,6 +10,12 @@ class BandAdminForm(forms.ModelForm):
         required=False,
     )
 
+    songlist = forms.CharField(
+        help_text='Pisahkan dengan baris baru. Contoh: Coldplay - Yellow',
+        widget=forms.Textarea(attrs={'placeholder': 'Coldplay - Yellow\nSheila On 7 - Kita', 'rows': 5}),
+        required=False,
+    )
+
     class Meta:
         model = Band
         fields = '__all__'
@@ -20,10 +26,22 @@ class BandAdminForm(forms.ModelForm):
             return raw
         return [g.strip() for g in raw.split(',') if g.strip()]
 
+    # def __init__(self, *args, **kwargs):
+    #     super().__init__(*args, **kwargs)
+    #     if self.instance and self.instance.pk:
+    #         self.initial['genre'] = ', '.join(self.instance.genre or [])
+
+    def clean_songlist(self):
+        raw = self.cleaned_data.get('songlist', '')
+        if isinstance(raw, list):
+            return raw
+        return [s.strip() for s in raw.splitlines() if s.strip()]
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if self.instance and self.instance.pk:
             self.initial['genre'] = ', '.join(self.instance.genre or [])
+            self.initial['songlist'] = '\n'.join(self.instance.songlist or [])
 
 
 @admin.register(Band)
@@ -67,3 +85,5 @@ class InstrumentAdmin(admin.ModelAdmin):
     list_display = ["name", "is_active"]
     list_editable = ["is_active"]
     search_fields = ["name"]
+
+

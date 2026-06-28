@@ -9,24 +9,30 @@ class BandSerializer(serializers.ModelSerializer):
     bassist_detail    = UserBriefSerializer(source="bassist", read_only=True)
     drummer_detail    = UserBriefSerializer(source="drummer", read_only=True)
     admin_detail      = UserBriefSerializer(source="admin", read_only=True)
-
+    vokalis_nama      = serializers.CharField(source='vokalis.nama_panggung', read_only=True, default=None)
+    gitaris_nama      = serializers.CharField(source='gitaris.nama_panggung', read_only=True, default=None)
+    bassist_nama      = serializers.CharField(source='bassist.nama_panggung', read_only=True, default=None)
+    drummer_nama      = serializers.CharField(source='drummer.nama_panggung', read_only=True, default=None)
     # Injected per-request
     unread_count      = serializers.SerializerMethodField()
     conversation_id   = serializers.SerializerMethodField()
     has_replied       = serializers.SerializerMethodField()
+    conversation_status = serializers.SerializerMethodField()
+    invited_role      = serializers.SerializerMethodField()
 
     class Meta:
         model = Band
         fields = [
             "id", "nama", "genre", "kota", "kecamatan", "level",
-            "vokalis", "vokalis_detail",
-            "gitaris", "gitaris_detail",
-            "bassist", "bassist_detail",
-            "drummer", "drummer_detail",
+            "vokalis", "vokalis_detail", "vokalis_nama",
+            "gitaris", "gitaris_detail", "gitaris_nama",
+            "bassist", "bassist_detail", "bassist_nama",
+            "drummer", "drummer_detail", "drummer_nama",
             "admin", "admin_detail",
             "rehersal_place", "rehersal_datetime",
             "songlist",
             "unread_count", "conversation_id", "has_replied",
+            "conversation_status", "invited_role",
             "created_at", "updated_at",
         ]
         read_only_fields = ["id", "created_at", "updated_at"]
@@ -60,6 +66,24 @@ class BandSerializer(serializers.ModelSerializer):
             return obj.conversations.get(user=request.user).has_replied
         except Exception:
             return False
+
+    def get_conversation_status(self, obj):
+        request = self.context.get("request")
+        if not request:
+            return None
+        try:
+            return obj.conversations.get(user=request.user).status
+        except Exception:
+            return None
+
+    def get_invited_role(self, obj):
+        request = self.context.get("request")
+        if not request:
+            return None
+        try:
+            return obj.conversations.get(user=request.user).invited_role
+        except Exception:
+            return None
 
 
 class BandWriteSerializer(serializers.ModelSerializer):

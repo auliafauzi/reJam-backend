@@ -72,6 +72,8 @@ class Conversation(models.Model):
         ACCEPTED = "accepted", "Accepted"
         DECLINED = "declined", "Declined"
         NEGOTIATING = "negotiating", "Negotiating"
+        WAITING_PAYMENT = "waiting_payment", "Waiting for Payment"
+        READY = "ready", "Ready to Jam"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     band = models.ForeignKey(Band, on_delete=models.CASCADE, related_name="conversations")
