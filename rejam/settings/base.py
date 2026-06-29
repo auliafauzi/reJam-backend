@@ -38,7 +38,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "bandjam.urls"
+ROOT_URLCONF = "rejam.urls"
 
 TEMPLATES = [
     {
@@ -56,7 +56,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "bandjam.wsgi.application"
+WSGI_APPLICATION = "rejam.wsgi.application"
 
 if os.environ.get("DATABASE_URL"):
     # Used on Render/Neon — single connection string, e.g.
@@ -73,9 +73,9 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
-            "NAME": os.environ.get("DB_NAME", "bandjam"),
-            "USER": os.environ.get("DB_USER", "bandjam"),
-            "PASSWORD": os.environ.get("DB_PASSWORD", "bandjam_secret"),
+            "NAME": os.environ.get("DB_NAME", "rejam"),
+            "USER": os.environ.get("DB_USER", "rejam"),
+            "PASSWORD": os.environ.get("DB_PASSWORD", "rejam_secret"),
             "HOST": os.environ.get("DB_HOST", "localhost"),
             "PORT": os.environ.get("DB_PORT", "5432"),
         }

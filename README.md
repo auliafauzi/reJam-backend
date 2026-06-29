@@ -1,6 +1,6 @@
-# BandJam Backend — Django
+# rejam Backend — Django
 
-REST API for the BandJam app built with Django + Django REST Framework + PostgreSQL.
+REST API for the rejam app built with Django + Django REST Framework + PostgreSQL.
 
 ## Stack
 
@@ -18,8 +18,8 @@ REST API for the BandJam app built with Django + Django REST Framework + Postgre
 ## Project Structure
 
 ```
-bandjam-django/
-├── bandjam/
+rejam-django/
+├── rejam/
 │   ├── settings/
 │   │   ├── base.py          # Shared settings
 │   │   ├── development.py   # Local dev (DEBUG=True)
@@ -129,15 +129,15 @@ Authorization: Token <your-token>
 2. Go to [render.com](https://render.com) → New → **Web Service**
 3. Connect your repo, set:
    - **Build command**: `pip install -r requirements.txt && python manage.py collectstatic --noinput`
-   - **Start command**: `python manage.py migrate && gunicorn bandjam.wsgi:application`
+   - **Start command**: `python manage.py migrate && gunicorn rejam.wsgi:application`
    - **Environment**: Python 3
 4. Add environment variables:
    ```
    DJANGO_ENV=production
    DJANGO_SECRET_KEY=<generate a long random string>
    DB_HOST=<your Render PostgreSQL host>
-   DB_NAME=bandjam
-   DB_USER=bandjam
+   DB_NAME=rejam
+   DB_USER=rejam
    DB_PASSWORD=<your password>
    CORS_ALLOWED_ORIGINS=https://your-vercel-app.vercel.app
    ALLOWED_HOSTS=your-render-app.onrender.com

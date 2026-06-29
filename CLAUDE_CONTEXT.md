@@ -1,4 +1,4 @@
-# BandJam — Claude Context Document
+# ReJam — Claude Context Document
 
 > Paste this at the start of every new Claude session to restore full project context.
 > Last updated: June 2026 (Session 2)
@@ -7,7 +7,7 @@
 
 ## Project Overview
 
-**BandJam** is a mobile-first platform for non-professional musicians to randomly meet up and jam together. The platform automatically matches musicians to bands based on location, genre, instrument, rehearsal preference, and skill level.
+**ReJam** is a mobile-first platform for non-professional musicians to randomly meet up and jam together. The platform automatically matches musicians to bands based on location, genre, instrument, rehearsal preference, and skill level.
 
 **Key concept**: Bands are created and managed by a superadmin (the founder). The system automatically invites matched users via a matchmaking engine. Users receive invitations, chat with the "band manager" (superadmin posing as the band), and decide whether to join.
 
@@ -21,7 +21,7 @@
 - **Token Authentication** (DRF TokenAuthentication)
 - **Gunicorn** for production
 - **Whitenoise** for static files
-- Runs via **Docker Compose** (`docker-compose.yml` in `bandjam-django-v2/`)
+- Runs via **Docker Compose** (`docker-compose.yml` in `ReJam-django-v2/`)
 
 ### Frontend
 - **Vue 3** (`<script setup>`) + **Vite**
@@ -33,7 +33,7 @@
 
 ### Infrastructure
 - Backend exposed via **ngrok** static domain (free tier)
-- ngrok static URL: set in `bandjam-vue/.env` as `VITE_API_BASE_URL`
+- ngrok static URL: set in `ReJam-vue/.env` as `VITE_API_BASE_URL`
 - **Important**: add `ngrok-skip-browser-warning: '1'` header in `src/api/http.js`
 - Django Docker runs on `localhost:8000`
 - Vue dev server on `localhost:5173` (proxies `/api` to `localhost:8000`)
@@ -43,21 +43,21 @@
 ## Repository Structure
 
 ```
-bandjam-django-v3_new/
-  bandjam-django-v2/          ← Django backend
+ReJam-django-v3_new/
+  ReJam-django-v2/          ← Django backend
     apps/
       users/                  ← User model, auth, onboarding
       bands/                  ← Band, Conversation, MessageTemplate, Genre, Instrument models
       messaging/              ← Message, SupportConversation, SupportMessage models
-    bandjam/
+    ReJam/
       settings/
         base.py               ← Shared settings (reads DJANGO_ENV)
         development.py        ← Dev settings (ALLOWED_HOSTS = ["*"])
         production.py         ← Prod settings
     docker-compose.yml        ← Volume mount: .:/app
 
-bandjam-vue/
-  bandjam-vue/                ← Vue 3 frontend
+ReJam-vue/
+  ReJam-vue/                ← Vue 3 frontend
     src/
       api/
         http.js               ← Axios instance + ngrok header + token interceptor
@@ -197,9 +197,9 @@ Message sender: always the superuser (`User.objects.filter(is_superuser=True).fi
 ### Radar Animation (`MatchmakingRadar.vue`)
 - Shows on Jam + Chats tab
 - Duration: **6 seconds** (`duration: 6000`)
-- First login: shown once (controlled by `bandjam_matchmaking_shown` in localStorage)
+- First login: shown once (controlled by `ReJam_matchmaking_shown` in localStorage)
 - No-match scenario: shown once per tab visit via `radarShownOnce` ref
-- `bandjam_matchmaking_shown` cleared on login + logout
+- `ReJam_matchmaking_shown` cleared on login + logout
 
 ### Genre/Instrument — Dynamic from DB
 - `Genre` and `Instrument` models in `apps/bands/`
@@ -209,7 +209,7 @@ Message sender: always the superuser (`User.objects.filter(is_superuser=True).fi
 
 ### Android APK
 - Built with Capacitor
-- `capacitor.config.json`: `appId: com.bandjam.app`, `webDir: dist`
+- `capacitor.config.json`: `appId: com.ReJam.app`, `webDir: dist`
 - `.env.production`: `VITE_API_BASE_URL=https://your-ngrok-url.ngrok-free.app`
 - Rebuild flow: `npm run build` → `npx cap copy android` → Build APK in Android Studio
 - App icon: coral-red background, white guitar pick
@@ -259,10 +259,10 @@ Message sender: always the superuser (`User.objects.filter(is_superuser=True).fi
 ## LocalStorage Keys
 | Key | Purpose | Cleared on |
 |-----|---------|------------|
-| `bandjam_token` | Auth token | Logout |
-| `bandjam_user` | Cached user object | Logout |
-| `bandjam_quiz1` | Temp quiz1 answer | After step4 submit |
-| `bandjam_matchmaking_shown` | Radar shown flag | Login + Logout |
+| `ReJam_token` | Auth token | Logout |
+| `ReJam_user` | Cached user object | Logout |
+| `ReJam_quiz1` | Temp quiz1 answer | After step4 submit |
+| `ReJam_matchmaking_shown` | Radar shown flag | Login + Logout |
 
 ---
 
@@ -297,7 +297,7 @@ Message sender: always the superuser (`User.objects.filter(is_superuser=True).fi
 ## Infrastructure Notes
 - Docker volume mount: `.:/app` in `docker-compose.yml`
 - DB port: `5433:5432` on host (to avoid conflict with native Postgres on Windows)
-- DBeaver connects to `localhost:5433`, user: `bandjam`, pass: `bandjam_secret`, db: `bandjam`
+- DBeaver connects to `localhost:5433`, user: `ReJam`, pass: `ReJam_secret`, db: `ReJam`
 - ngrok command: `ngrok http --url=https://your-static-domain.ngrok-free.app 8000`
 - After `docker-compose.yml` env var changes: must `docker compose down && docker compose up -d` (not just restart)
 - `docker compose restart` only picks up code changes (via volume), NOT env var changes

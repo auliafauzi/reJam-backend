@@ -8,7 +8,7 @@ User = get_user_model()
 
 
 class Command(BaseCommand):
-    help = "Seed the database with sample BandJam data"
+    help = "Seed the database with sample rejam data"
 
     def handle(self, *args, **options):
         # ── Genres ────────────────────────────────────────────
@@ -27,7 +27,7 @@ class Command(BaseCommand):
         david, created = User.objects.get_or_create(
             username="david",
             defaults={
-                "email": "david@bandjam.app",
+                "email": "david@rejam.app",
                 "nama": "David Santoso",
                 "nama_panggung": "David",
                 "gender": "M",

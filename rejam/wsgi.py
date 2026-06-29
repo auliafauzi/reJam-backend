@@ -1,5 +1,5 @@
 import os
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "bandjam.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "rejam.settings")
 application = get_wsgi_application()
