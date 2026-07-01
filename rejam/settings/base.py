@@ -76,7 +76,7 @@ else:
             "NAME": os.environ.get("DB_NAME", "rejam"),
             "USER": os.environ.get("DB_USER", "rejam"),
             "PASSWORD": os.environ.get("DB_PASSWORD", "rejam_secret"),
-            "HOST": os.environ.get("DB_HOST", "localhost"),
+            "HOST": os.environ.get("DB_HOST", "db"),
             "PORT": os.environ.get("DB_PORT", "5432"),
         }
     }
