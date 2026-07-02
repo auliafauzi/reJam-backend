@@ -48,12 +48,13 @@ class SignupSerializer(serializers.ModelSerializer):
     """Step 1 — account creation."""
     password = serializers.CharField(write_only=True, min_length=6)
     phone = serializers.CharField(required=False, allow_blank=True, default="")
+    is_terms_agreed = serializers.BooleanField()
 
     class Meta:
         model = User
         fields = [
             "id", "email", "password",
-            "nama", "phone", "gender", "avatar_color",
+            "nama", "phone", "gender", "avatar_color", "is_terms_agreed",
         ]
         read_only_fields = ["id"]
 
@@ -66,6 +67,10 @@ class SignupSerializer(serializers.ModelSerializer):
         password = validated_data.pop("password")
         # Use email as username to satisfy Django's AbstractUser requirement
         validated_data["username"] = validated_data["email"]
+        if not validated_data.get("is_terms_agreed"):
+            raise serializers.ValidationError("Anda harus menyetujui Kebijakan Privasi dan Syarat & Ketentuan.")
+        from django.utils import timezone
+        validated_data["agreed_at"] = timezone.now()
         user = User(**validated_data)
         user.set_password(password)
         user.save()
@@ -76,18 +81,6 @@ class SignupSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Nomor telepon ini sudah terdaftar.")
         return value
 
-# class LoginSerializer(serializers.Serializer):
-#     username = serializers.CharField()
-#     password = serializers.CharField(write_only=True)
-
-#     def validate(self, data):
-#         user = authenticate(username=data["username"], password=data["password"])
-#         if not user:
-#             raise serializers.ValidationError("Invalid credentials.")
-#         if not user.is_active:
-#             raise serializers.ValidationError("Account is disabled.")
-#         data["user"] = user
-#         return data
 
 class LoginSerializer(serializers.Serializer):
     identifier = serializers.CharField()  # email or phone

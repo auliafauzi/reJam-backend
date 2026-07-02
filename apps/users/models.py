@@ -73,6 +73,10 @@ class User(AbstractUser):
     payment = models.CharField(max_length=100, blank=True, default="")
     discount = models.DecimalField(max_digits=5, decimal_places=2, default=0)
 
+    # Privacy policy & Terms/conditions
+    is_terms_agreed = models.BooleanField(default=False)
+    agreed_at = models.DateTimeField(null=True, blank=True)
+
     class Meta:
         db_table = "users"
 

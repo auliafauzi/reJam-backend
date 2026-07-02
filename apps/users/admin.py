@@ -23,7 +23,7 @@ class UserAdmin(BaseUserAdmin):
             "fields": ("alamat2", "kota2", "kecamatan2"),
         }),
         ("Onboarding & Subscription", {
-            "fields": ("onboarding_complete", "subscription", "payment", "discount"),
+            "fields": ("onboarding_complete", "is_terms_agreed", "agreed_at", "subscription", "payment", "discount"),
         }),
         ("Preferensi", {
             "fields": ("rehearsal_preference",),
