@@ -44,6 +44,46 @@ def login(request):
     token, _ = Token.objects.get_or_create(user=user)
     return Response({"token": token.key, "user": UserSerializer(user).data})
 
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def delete_account(request):
+    """Hard delete account based on identifier (email/phone) and password."""
+    # Ambil data input mengikuti cara login aplikasi
+    identifier = request.data.get("identifier") or request.data.get("username")
+    password = request.data.get("password")
+
+    # Validasi awal sebelum memanggil serializer
+    if not identifier or not password:
+        return Response(
+            {"error": "Identifier (email/No.HP) dan password wajib diisi."},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # Memanfaatkan LoginSerializer bawaan untuk mencocokkan user & password
+    serializer = LoginSerializer(data={"identifier": identifier, "password": password})
+    
+    try:
+        serializer.is_valid(raise_exception=True)
+        user = serializer.validated_data["user"]
+    except Exception:
+        # Jika is_valid gagal karena password salah atau user tidak ditemukan
+        return Response(
+            {"error": "Akun tidak tersedia di dalam sistem/sudah dihapus atau password salah."},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    try:
+        # Lakukan hard delete pada objek user yang tervalidasi
+        user.delete()
+        return Response(
+            {"message": "Akun dan seluruh data Anda telah berhasil dihapus permanen dari sistem reJam."},
+            status=status.HTTP_200_OK
+        )
+    except Exception as e:
+        return Response(
+            {"error": "Gagal menghapus akun. Silakan coba beberapa saat lagi."},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
 
 @api_view(["GET", "PATCH"])
 @permission_classes([IsAuthenticated])

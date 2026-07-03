@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hapus Akun — Re:Jam</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #222;
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #e0635f;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #111;
+    }
+    .warning {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 28px;
+      padding: 16px;
+      background: #fff3f3;
+      border-left: 3px solid #e0635f;
+      border-radius: 4px;
+    }
+    .warning strong { color: #99332f; }
+    form {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 24px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+      margin-top: 16px;
+      font-weight: 600;
+    }
+    label:first-child { margin-top: 0; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus { border-color: #e0635f; }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 44px; }
+    .pw-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 4px;
+    }
+    .confirm-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #444;
+    }
+    .confirm-check input { width: auto; margin-top: 3px; }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    button.submit {
+      flex: 2;
+      background: #99332f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s;
+    }
+    button.submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.cancel {
+      flex: 1;
+      background: transparent;
+      color: #444;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .form-error {
+      background: #fff3f3;
+      border: 1px solid #e0635f;
+      color: #99332f;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 32px 16px;
+    }
+    .success-box .icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    .success-box h2 {
+      font-size: 18px;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .success-box p {
+      font-size: 14px;
+      color: #666;
+    }
+    .helper-text {
+      font-size: 12px;
+      color: #888;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .lang-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .lang-btn {
+      padding: 7px 20px;
+      border-radius: 20px;
+      border: 1.5px solid #e0635f;
+      background: transparent;
+      color: #e0635f;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-btn.active {
+      background: #e0635f;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">Re:Jam</div>
+
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="switchLang('id', this)">Bahasa Indonesia</button>
+      <button class="lang-btn" onclick="switchLang('en', this)">English</button>
+    </div>
+
+    <div id="form-view">
+      <h1 data-i18n="title"></h1>
+      <div class="warning">
+        <strong data-i18n="warningLabel"></strong> <span data-i18n="warningBody"></span>
+      </div>
+
+      <form id="delete-form">
+        <div class="form-error" id="form-error"></div>
+
+        <label for="identifier" data-i18n="identifierLabel"></label>
+        <input type="text" id="identifier" autocomplete="username" required>
+
+        <label for="password" data-i18n="passwordLabel"></label>
+        <div class="pw-wrap">
+          <input type="password" id="password" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" id="pw-toggle" data-i18n="pwShow"></button>
+        </div>
+
+        <label class="confirm-check">
+          <input type="checkbox" id="confirm-check" required>
+          <span data-i18n="confirmCheck"></span>
+        </label>
+
+        <div class="btn-row">
+          <button type="button" class="cancel" id="cancel-btn" data-i18n="cancelBtn"></button>
+          <button type="submit" class="submit" id="submit-btn" data-i18n="submitBtn"></button>
+        </div>
+      </form>
+
+      <div class="helper-text" data-i18n="helperText"></div>
+    </div>
+
+    <div class="success-box" id="success-view">
+      <div class="icon">✅</div>
+      <h2 data-i18n="successTitle"></h2>
+      <p data-i18n="successBody"></p>
+    </div>
+  </div>
+
+  <script>
+    // TODO: point this at your actual API host, and make sure the request
+    // carries the logged-in user's auth token/cookie so the backend knows
+    // which account this request belongs to (this page assumes it's opened
+    // from within an authenticated WebView session, not a public link).
+    const API_ENDPOINT = '/api/accounts/delete-request/';
+
+    const translations = {
+      id: {
+        pageTitle: 'Hapus Akun — Re:Jam',
+        title: 'Yakin ingin menghapus akunmu?',
+        warningLabel: 'Perhatian:',
+        warningBody: 'Tindakan ini akan mengirimkan permintaan penghapusan akun ke tim kami untuk ditinjau. Setelah disetujui, seluruh data profil, band, dan riwayat chat kamu akan dihapus secara permanen dan tidak dapat dikembalikan.',
+        identifierLabel: 'Email atau Nomor HP',
+        identifierPlaceholder: 'Masukkan email atau nomor HP akunmu',
+        passwordLabel: 'Password',
+        passwordPlaceholder: 'Masukkan password akunmu',
+        pwShow: 'Lihat',
+        pwHide: 'Sembunyikan',
+        confirmCheck: 'Saya mengerti bahwa tindakan ini permanen dan tidak dapat dibatalkan.',
+        cancelBtn: 'Batal',
+        submitBtn: 'Hapus Akun Saya',
+        submittingBtn: 'Mengirim...',
+        helperText: 'Kami meminta kata sandimu sekali lagi untuk memastikan permintaan ini benar-benar berasal darimu.',
+        successTitle: 'Permintaan Terkirim',
+        successBody: 'Tim kami akan meninjau permintaanmu. Kamu akan dihubungi melalui email jika ada tindak lanjut yang diperlukan.',
+        defaultError: 'Gagal mengirim permintaan. Periksa kembali email/HP dan password kamu.',
+      },
+      en: {
+        pageTitle: 'Delete Account — Re:Jam',
+        title: 'Are you sure you want to delete your account?',
+        warningLabel: 'Warning:',
+        warningBody: 'This will send an account deletion request to our team for review. Once approved, all your profile, band, and chat history data will be permanently deleted and cannot be recovered.',
+        identifierLabel: 'Email or Phone Number',
+        identifierPlaceholder: 'Enter your account email or phone number',
+        passwordLabel: 'Password',
+        passwordPlaceholder: 'Enter your account password',
+        pwShow: 'Show',
+        pwHide: 'Hide',
+        confirmCheck: 'I understand this action is permanent and cannot be undone.',
+        cancelBtn: 'Cancel',
+        submitBtn: 'Delete My Account',
+        submittingBtn: 'Sending...',
+        helperText: "We're asking for your password again to make sure this request really comes from you.",
+        successTitle: 'Request Submitted',
+        successBody: "Our team will review your request. We'll contact you by email if any further action is needed.",
+        defaultError: 'Failed to submit request. Please check your email/phone and password.',
+      },
+    };
+
+    let currentLang = 'id';
+
+    function applyTranslations(lang) {
+      const t = translations[lang];
+      document.title = t.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key === 'pwShow') {
+          el.textContent = pwInput.type === 'password' ? t.pwShow : t.pwHide;
+        } else if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+      document.getElementById('identifier').placeholder = t.identifierPlaceholder;
+      document.getElementById('password').placeholder = t.passwordPlaceholder;
+    }
+
+    function switchLang(lang, btn) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyTranslations(lang);
+    }
+
+    const pwInput = document.getElementById('password');
+    const pwToggle = document.getElementById('pw-toggle');
+    pwToggle.addEventListener('click', () => {
+      const isHidden = pwInput.type === 'password';
+      pwInput.type = isHidden ? 'text' : 'password';
+      pwToggle.textContent = isHidden ? translations[currentLang].pwHide : translations[currentLang].pwShow;
+    });
+
+    document.getElementById('cancel-btn').addEventListener('click', () => {
+      history.back();
+    });
+
+    const form = document.getElementById('delete-form');
+    const errorBox = document.getElementById('form-error');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = translations[currentLang];
+      errorBox.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = t.submittingBtn;
+
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = pwInput.value;
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ identifier, password }),
+        });
+
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.detail || t.defaultError);
+        }
+
+        document.getElementById('form-view').style.display = 'none';
+        document.getElementById('success-view').style.display = 'block';
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = t.submitBtn;
+      }
+    });
+
+    applyTranslations(currentLang);
+  </script>
+</body>
+</html>
