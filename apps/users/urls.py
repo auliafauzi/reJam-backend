@@ -7,6 +7,7 @@ urlpatterns = [
     path("login/", views.login, name="login"),
     path("logout/", views.logout, name="logout"),
     path("me/", views.me, name="me"),
+    path('user/delete-account/', views.delete_account, name='delete-account'),
 
     # Onboarding steps (all require authentication)
     path("onboarding/step2/", views.onboarding_step2, name="onboarding-step2"),
@@ -15,4 +16,5 @@ urlpatterns = [
     path("onboarding/step5/", views.onboarding_step5, name="onboarding-step5"),
     path("onboarding/step5b/", views.onboarding_step5b, name="onboarding-step5b"),
     path("onboarding/step6/", views.onboarding_step6, name="onboarding-step6"),
+
 ]
