@@ -8,4 +8,5 @@ urlpatterns = [
     path("api/conversations/", include("apps.messaging.urls")),
     path("api/wilayah/", include("apps.wilayah.urls")),
     path("api/popups/", include("apps.popups.urls")),
+    path("api/testers/", include("apps.testers.urls")),
 ]

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadi Tester — Re:Jam</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #222;
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #e0635f;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 28px;
+    }
+    form {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 24px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+      margin-top: 16px;
+      font-weight: 600;
+    }
+    label:first-child { margin-top: 0; }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.15s;
+      appearance: none;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    input:focus, select:focus { border-color: #e0635f; }
+    .field-help {
+      font-size: 12px;
+      color: #888;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .email-field {
+      display: none;
+    }
+    .email-field.visible {
+      display: block;
+    }
+    button.submit {
+      width: 100%;
+      background: #e0635f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 22px;
+      transition: opacity 0.15s;
+    }
+    button.submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .form-error {
+      background: #fff3f3;
+      border: 1px solid #e0635f;
+      color: #99332f;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 32px 20px;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+    }
+    .success-box .icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    .success-box h2 {
+      font-size: 18px;
+      color: #111;
+      margin-bottom: 10px;
+    }
+    .success-box p {
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">Re:Jam</div>
+
+    <div id="form-view">
+      <h1>Jadi Tester Re:Jam</h1>
+      <p class="subtitle">Bantu kami menguji Re:Jam sebelum rilis. Isi form di bawah untuk bergabung sebagai tester.</p>
+
+      <form id="tester-form">
+        <div class="form-error" id="form-error"></div>
+
+        <label for="name">Nama</label>
+        <input type="text" id="name" required>
+
+        <label for="whatsapp">Nomor WhatsApp</label>
+        <input type="tel" id="whatsapp" placeholder="08xxxxxxxxxx" required>
+
+        <label for="platform">Device</label>
+        <select id="platform" required>
+          <option value="" disabled selected>— Pilih device —</option>
+          <option value="android">Android</option>
+          <option value="ios">Apple (iOS)</option>
+        </select>
+
+        <div class="email-field" id="email-field">
+          <label for="email">Email Google Play</label>
+          <input type="email" id="email">
+          <div class="field-help">Gunakan email yang terhubung dengan Google Play di device Anda.</div>
+        </div>
+
+        <button type="submit" class="submit" id="submit-btn">Daftar Jadi Tester</button>
+      </form>
+    </div>
+
+    <div class="success-box" id="success-android">
+      <div class="icon">✅</div>
+      <h2>Terima Kasih!</h2>
+      <p>Kamu berhasil terdaftar sebagai tester. Kami akan menambahkan emailmu ke daftar tester Google Play dan menghubungimu segera.</p>
+    </div>
+
+    <div class="success-box" id="success-ios">
+      <div class="icon">🍎</div>
+      <h2>Terima Kasih!</h2>
+      <p>Saat ini Re:Jam masih dalam fase testing untuk device Android. Kami akan menghubungimu jika Re:Jam sudah siap untuk device Apple.</p>
+    </div>
+  </div>
+
+  <script>
+    // TODO: point this at your actual API host if this page is hosted
+    // separately from the API (e.g. as a static file on a different domain).
+    const API_ENDPOINT = '/api/testers/join/';
+
+    const platformSelect = document.getElementById('platform');
+    const emailField = document.getElementById('email-field');
+    const emailInput = document.getElementById('email');
+
+    platformSelect.addEventListener('change', () => {
+      if (platformSelect.value === 'android') {
+        emailField.classList.add('visible');
+        emailInput.required = true;
+      } else {
+        emailField.classList.remove('visible');
+        emailInput.required = false;
+        emailInput.value = '';
+      }
+    });
+
+    const form = document.getElementById('tester-form');
+    const errorBox = document.getElementById('form-error');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        whatsapp: document.getElementById('whatsapp').value.trim(),
+        platform: platformSelect.value,
+        email: platformSelect.value === 'android' ? emailInput.value.trim() : '',
+      };
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          const msg = data.email?.[0] || data.detail || 'Gagal mendaftar. Periksa kembali data yang kamu isi.';
+          throw new Error(msg);
+        }
+
+        document.getElementById('form-view').style.display = 'none';
+        if (payload.platform === 'android') {
+          document.getElementById('success-android').style.display = 'block';
+        } else {
+          document.getElementById('success-ios').style.display = 'block';
+        }
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Daftar Jadi Tester';
+      }
+    });
+  </script>
+</body>
+</html>
