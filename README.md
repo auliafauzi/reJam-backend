@@ -192,3 +192,8 @@ headers: {
   "Authorization": `Token ${localStorage.getItem("token")}`
 }
 ```
+
+
+## Add new static html 
+
+'docker exec -it rejam-backend-api-1 python manage.py collectstatic'
