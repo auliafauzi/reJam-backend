@@ -7,4 +7,5 @@ urlpatterns = [
     path("api/bands/", include("apps.bands.urls")),
     path("api/conversations/", include("apps.messaging.urls")),
     path("api/wilayah/", include("apps.wilayah.urls")),
+    path("api/popups/", include("apps.popups.urls")),
 ]

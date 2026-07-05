@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "apps.bands",
     "apps.messaging",
     "apps.wilayah",
+    "apps.popups",
     "django.contrib.postgres",
 ]
 
