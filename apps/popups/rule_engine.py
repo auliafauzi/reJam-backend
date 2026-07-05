@@ -56,6 +56,8 @@ FIELD_RESOLVERS = {
     "onboarding_complete": lambda user: bool(getattr(user, "onboarding_complete", False)),
     "kota": lambda user: getattr(user, "kota", None),
     "kecamatan": lambda user: getattr(user, "kecamatan", None),
+    "kota2": lambda user: getattr(user, "kota2", None),
+    "kecamatan2": lambda user: getattr(user, "kecamatan2", None),
     "genre_utama": lambda user: getattr(user, "genre_utama", None),
     "alatmusik_utama": lambda user: getattr(user, "alatmusik_utama", None),
     "is_staff": lambda user: bool(getattr(user, "is_staff", False)),
@@ -72,6 +74,7 @@ OPERATORS = {
     "lt": lambda field_val, target: field_val is not None and field_val < target,
     "lte": lambda field_val, target: field_val is not None and field_val <= target,
     "in": lambda field_val, target: field_val in target,
+    "not_in": lambda field_val, target: field_val not in target,
     "contains": lambda field_val, target: target in (field_val or ""),
 }
 
