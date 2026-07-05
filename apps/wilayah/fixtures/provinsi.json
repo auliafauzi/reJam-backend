@@ -1,0 +1,240 @@
+[
+  {
+    "model": "wilayah.provinsi",
+    "pk": "11",
+    "fields": {
+      "nama": "ACEH"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "12",
+    "fields": {
+      "nama": "SUMATERA UTARA"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "13",
+    "fields": {
+      "nama": "SUMATERA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "14",
+    "fields": {
+      "nama": "RIAU"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "15",
+    "fields": {
+      "nama": "JAMBI"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "16",
+    "fields": {
+      "nama": "SUMATERA SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "17",
+    "fields": {
+      "nama": "BENGKULU"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "18",
+    "fields": {
+      "nama": "LAMPUNG"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "19",
+    "fields": {
+      "nama": "KEPULAUAN BANGKA BELITUNG"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "21",
+    "fields": {
+      "nama": "KEPULAUAN RIAU"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "31",
+    "fields": {
+      "nama": "DKI JAKARTA"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "32",
+    "fields": {
+      "nama": "JAWA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "33",
+    "fields": {
+      "nama": "JAWA TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "34",
+    "fields": {
+      "nama": "DI YOGYAKARTA"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "35",
+    "fields": {
+      "nama": "JAWA TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "36",
+    "fields": {
+      "nama": "BANTEN"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "51",
+    "fields": {
+      "nama": "BALI"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "52",
+    "fields": {
+      "nama": "NUSA TENGGARA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "53",
+    "fields": {
+      "nama": "NUSA TENGGARA TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "61",
+    "fields": {
+      "nama": "KALIMANTAN BARAT"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "62",
+    "fields": {
+      "nama": "KALIMANTAN TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "63",
+    "fields": {
+      "nama": "KALIMANTAN SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "64",
+    "fields": {
+      "nama": "KALIMANTAN TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "65",
+    "fields": {
+      "nama": "KALIMANTAN UTARA"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "71",
+    "fields": {
+      "nama": "SULAWESI UTARA"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "72",
+    "fields": {
+      "nama": "SULAWESI TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "73",
+    "fields": {
+      "nama": "SULAWESI SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "74",
+    "fields": {
+      "nama": "SULAWESI TENGGARA"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "75",
+    "fields": {
+      "nama": "GORONTALO"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "76",
+    "fields": {
+      "nama": "SULAWESI BARAT"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "81",
+    "fields": {
+      "nama": "MALUKU"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "82",
+    "fields": {
+      "nama": "MALUKU UTARA"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "91",
+    "fields": {
+      "nama": "PAPUA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.provinsi",
+    "pk": "94",
+    "fields": {
+      "nama": "PAPUA"
+    }
+  }
+]

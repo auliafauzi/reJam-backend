@@ -1,0 +1,4114 @@
+[
+  {
+    "model": "wilayah.kota",
+    "pk": "1101",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN SIMEULUE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1102",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH SINGKIL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1103",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1104",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH TENGGARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1105",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1106",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1107",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1108",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH BESAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1109",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN PIDIE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1110",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN BIREUEN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1111",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1112",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH BARAT DAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1113",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN GAYO LUES"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1114",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH TAMIANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1115",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN NAGAN RAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1116",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN ACEH JAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1117",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN BENER MERIAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1118",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KABUPATEN PIDIE JAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1171",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KOTA BANDA ACEH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1172",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KOTA SABANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1173",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KOTA LANGSA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1174",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KOTA LHOKSEUMAWE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1175",
+    "fields": {
+      "provinsi": "11",
+      "nama": "KOTA SUBULUSSALAM"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1201",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN NIAS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1202",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN MANDAILING NATAL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1203",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN TAPANULI SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1204",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN TAPANULI TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1205",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN TAPANULI UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1206",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN TOBA SAMOSIR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1207",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN LABUHAN BATU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1208",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN ASAHAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1209",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN SIMALUNGUN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1210",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN DAIRI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1211",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN KARO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1212",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN DELI SERDANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1213",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN LANGKAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1214",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN NIAS SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1215",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN HUMBANG HASUNDUTAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1216",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN PAKPAK BHARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1217",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN SAMOSIR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1218",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN SERDANG BEDAGAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1219",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN BATU BARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1220",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN PADANG LAWAS UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1221",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN PADANG LAWAS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1222",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN LABUHAN BATU SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1223",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN LABUHAN BATU UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1224",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN NIAS UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1225",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KABUPATEN NIAS BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1271",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KOTA SIBOLGA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1272",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KOTA TANJUNG BALAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1273",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KOTA PEMATANG SIANTAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1274",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KOTA TEBING TINGGI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1275",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KOTA MEDAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1276",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KOTA BINJAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1277",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KOTA PADANGSIDIMPUAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1278",
+    "fields": {
+      "provinsi": "12",
+      "nama": "KOTA GUNUNGSITOLI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1301",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN KEPULAUAN MENTAWAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1302",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN PESISIR SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1303",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN SOLOK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1304",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN SIJUNJUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1305",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN TANAH DATAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1306",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN PADANG PARIAMAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1307",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN AGAM"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1308",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN LIMA PULUH KOTA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1309",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN PASAMAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1310",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN SOLOK SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1311",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN DHARMASRAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1312",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KABUPATEN PASAMAN BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1371",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KOTA PADANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1372",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KOTA SOLOK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1373",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KOTA SAWAH LUNTO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1374",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KOTA PADANG PANJANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1375",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KOTA BUKITTINGGI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1376",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KOTA PAYAKUMBUH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1377",
+    "fields": {
+      "provinsi": "13",
+      "nama": "KOTA PARIAMAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1401",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN KUANTAN SINGINGI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1402",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN INDRAGIRI HULU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1403",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN INDRAGIRI HILIR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1404",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN PELALAWAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1405",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN S I A K"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1406",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN KAMPAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1407",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN ROKAN HULU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1408",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN BENGKALIS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1409",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN ROKAN HILIR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1410",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KABUPATEN KEPULAUAN MERANTI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1471",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KOTA PEKANBARU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1473",
+    "fields": {
+      "provinsi": "14",
+      "nama": "KOTA D U M A I"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1501",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KABUPATEN KERINCI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1502",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KABUPATEN MERANGIN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1503",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KABUPATEN SAROLANGUN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1504",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KABUPATEN BATANG HARI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1505",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KABUPATEN MUARO JAMBI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1506",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KABUPATEN TANJUNG JABUNG TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1507",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KABUPATEN TANJUNG JABUNG BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1508",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KABUPATEN TEBO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1509",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KABUPATEN BUNGO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1571",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KOTA JAMBI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1572",
+    "fields": {
+      "provinsi": "15",
+      "nama": "KOTA SUNGAI PENUH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1601",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN OGAN KOMERING ULU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1602",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN OGAN KOMERING ILIR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1603",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN MUARA ENIM"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1604",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN LAHAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1605",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN MUSI RAWAS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1606",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN MUSI BANYUASIN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1607",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN BANYU ASIN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1608",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN OGAN KOMERING ULU SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1609",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN OGAN KOMERING ULU TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1610",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN OGAN ILIR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1611",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN EMPAT LAWANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1612",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN PENUKAL ABAB LEMATANG ILIR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1613",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KABUPATEN MUSI RAWAS UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1671",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KOTA PALEMBANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1672",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KOTA PRABUMULIH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1673",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KOTA PAGAR ALAM"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1674",
+    "fields": {
+      "provinsi": "16",
+      "nama": "KOTA LUBUKLINGGAU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1701",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KABUPATEN BENGKULU SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1702",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KABUPATEN REJANG LEBONG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1703",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KABUPATEN BENGKULU UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1704",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KABUPATEN KAUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1705",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KABUPATEN SELUMA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1706",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KABUPATEN MUKOMUKO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1707",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KABUPATEN LEBONG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1708",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KABUPATEN KEPAHIANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1709",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KABUPATEN BENGKULU TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1771",
+    "fields": {
+      "provinsi": "17",
+      "nama": "KOTA BENGKULU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1801",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN LAMPUNG BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1802",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN TANGGAMUS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1803",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN LAMPUNG SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1804",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN LAMPUNG TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1805",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN LAMPUNG TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1806",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN LAMPUNG UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1807",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN WAY KANAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1808",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN TULANGBAWANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1809",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN PESAWARAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1810",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN PRINGSEWU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1811",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN MESUJI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1812",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN TULANG BAWANG BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1813",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KABUPATEN PESISIR BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1871",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KOTA BANDAR LAMPUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1872",
+    "fields": {
+      "provinsi": "18",
+      "nama": "KOTA METRO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1901",
+    "fields": {
+      "provinsi": "19",
+      "nama": "KABUPATEN BANGKA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1902",
+    "fields": {
+      "provinsi": "19",
+      "nama": "KABUPATEN BELITUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1903",
+    "fields": {
+      "provinsi": "19",
+      "nama": "KABUPATEN BANGKA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1904",
+    "fields": {
+      "provinsi": "19",
+      "nama": "KABUPATEN BANGKA TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1905",
+    "fields": {
+      "provinsi": "19",
+      "nama": "KABUPATEN BANGKA SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1906",
+    "fields": {
+      "provinsi": "19",
+      "nama": "KABUPATEN BELITUNG TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "1971",
+    "fields": {
+      "provinsi": "19",
+      "nama": "KOTA PANGKAL PINANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "2101",
+    "fields": {
+      "provinsi": "21",
+      "nama": "KABUPATEN KARIMUN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "2102",
+    "fields": {
+      "provinsi": "21",
+      "nama": "KABUPATEN BINTAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "2103",
+    "fields": {
+      "provinsi": "21",
+      "nama": "KABUPATEN NATUNA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "2104",
+    "fields": {
+      "provinsi": "21",
+      "nama": "KABUPATEN LINGGA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "2105",
+    "fields": {
+      "provinsi": "21",
+      "nama": "KABUPATEN KEPULAUAN ANAMBAS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "2171",
+    "fields": {
+      "provinsi": "21",
+      "nama": "KOTA B A T A M"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "2172",
+    "fields": {
+      "provinsi": "21",
+      "nama": "KOTA TANJUNG PINANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3101",
+    "fields": {
+      "provinsi": "31",
+      "nama": "KABUPATEN KEPULAUAN SERIBU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3171",
+    "fields": {
+      "provinsi": "31",
+      "nama": "KOTA JAKARTA SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3172",
+    "fields": {
+      "provinsi": "31",
+      "nama": "KOTA JAKARTA TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3173",
+    "fields": {
+      "provinsi": "31",
+      "nama": "KOTA JAKARTA PUSAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3174",
+    "fields": {
+      "provinsi": "31",
+      "nama": "KOTA JAKARTA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3175",
+    "fields": {
+      "provinsi": "31",
+      "nama": "KOTA JAKARTA UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3201",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN BOGOR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3202",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN SUKABUMI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3203",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN CIANJUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3204",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN BANDUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3205",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN GARUT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3206",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN TASIKMALAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3207",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN CIAMIS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3208",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN KUNINGAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3209",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN CIREBON"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3210",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN MAJALENGKA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3211",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN SUMEDANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3212",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN INDRAMAYU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3213",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN SUBANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3214",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN PURWAKARTA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3215",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN KARAWANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3216",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN BEKASI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3217",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN BANDUNG BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3218",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KABUPATEN PANGANDARAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3271",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KOTA BOGOR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3272",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KOTA SUKABUMI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3273",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KOTA BANDUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3274",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KOTA CIREBON"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3275",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KOTA BEKASI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3276",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KOTA DEPOK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3277",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KOTA CIMAHI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3278",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KOTA TASIKMALAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3279",
+    "fields": {
+      "provinsi": "32",
+      "nama": "KOTA BANJAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3301",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN CILACAP"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3302",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN BANYUMAS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3303",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN PURBALINGGA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3304",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN BANJARNEGARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3305",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN KEBUMEN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3306",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN PURWOREJO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3307",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN WONOSOBO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3308",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN MAGELANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3309",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN BOYOLALI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3310",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN KLATEN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3311",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN SUKOHARJO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3312",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN WONOGIRI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3313",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN KARANGANYAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3314",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN SRAGEN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3315",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN GROBOGAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3316",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN BLORA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3317",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN REMBANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3318",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN PATI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3319",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN KUDUS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3320",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN JEPARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3321",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN DEMAK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3322",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN SEMARANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3323",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN TEMANGGUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3324",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN KENDAL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3325",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN BATANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3326",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN PEKALONGAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3327",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN PEMALANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3328",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN TEGAL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3329",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KABUPATEN BREBES"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3371",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KOTA MAGELANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3372",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KOTA SURAKARTA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3373",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KOTA SALATIGA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3374",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KOTA SEMARANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3375",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KOTA PEKALONGAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3376",
+    "fields": {
+      "provinsi": "33",
+      "nama": "KOTA TEGAL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3401",
+    "fields": {
+      "provinsi": "34",
+      "nama": "KABUPATEN KULON PROGO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3402",
+    "fields": {
+      "provinsi": "34",
+      "nama": "KABUPATEN BANTUL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3403",
+    "fields": {
+      "provinsi": "34",
+      "nama": "KABUPATEN GUNUNG KIDUL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3404",
+    "fields": {
+      "provinsi": "34",
+      "nama": "KABUPATEN SLEMAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3471",
+    "fields": {
+      "provinsi": "34",
+      "nama": "KOTA YOGYAKARTA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3501",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN PACITAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3502",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN PONOROGO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3503",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN TRENGGALEK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3504",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN TULUNGAGUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3505",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN BLITAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3506",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN KEDIRI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3507",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN MALANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3508",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN LUMAJANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3509",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN JEMBER"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3510",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN BANYUWANGI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3511",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN BONDOWOSO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3512",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN SITUBONDO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3513",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN PROBOLINGGO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3514",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN PASURUAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3515",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN SIDOARJO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3516",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN MOJOKERTO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3517",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN JOMBANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3518",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN NGANJUK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3519",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN MADIUN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3520",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN MAGETAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3521",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN NGAWI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3522",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN BOJONEGORO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3523",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN TUBAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3524",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN LAMONGAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3525",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN GRESIK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3526",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN BANGKALAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3527",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN SAMPANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3528",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN PAMEKASAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3529",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KABUPATEN SUMENEP"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3571",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KOTA KEDIRI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3572",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KOTA BLITAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3573",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KOTA MALANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3574",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KOTA PROBOLINGGO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3575",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KOTA PASURUAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3576",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KOTA MOJOKERTO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3577",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KOTA MADIUN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3578",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KOTA SURABAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3579",
+    "fields": {
+      "provinsi": "35",
+      "nama": "KOTA BATU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3601",
+    "fields": {
+      "provinsi": "36",
+      "nama": "KABUPATEN PANDEGLANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3602",
+    "fields": {
+      "provinsi": "36",
+      "nama": "KABUPATEN LEBAK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3603",
+    "fields": {
+      "provinsi": "36",
+      "nama": "KABUPATEN TANGERANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3604",
+    "fields": {
+      "provinsi": "36",
+      "nama": "KABUPATEN SERANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3671",
+    "fields": {
+      "provinsi": "36",
+      "nama": "KOTA TANGERANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3672",
+    "fields": {
+      "provinsi": "36",
+      "nama": "KOTA CILEGON"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3673",
+    "fields": {
+      "provinsi": "36",
+      "nama": "KOTA SERANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "3674",
+    "fields": {
+      "provinsi": "36",
+      "nama": "KOTA TANGERANG SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5101",
+    "fields": {
+      "provinsi": "51",
+      "nama": "KABUPATEN JEMBRANA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5102",
+    "fields": {
+      "provinsi": "51",
+      "nama": "KABUPATEN TABANAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5103",
+    "fields": {
+      "provinsi": "51",
+      "nama": "KABUPATEN BADUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5104",
+    "fields": {
+      "provinsi": "51",
+      "nama": "KABUPATEN GIANYAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5105",
+    "fields": {
+      "provinsi": "51",
+      "nama": "KABUPATEN KLUNGKUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5106",
+    "fields": {
+      "provinsi": "51",
+      "nama": "KABUPATEN BANGLI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5107",
+    "fields": {
+      "provinsi": "51",
+      "nama": "KABUPATEN KARANG ASEM"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5108",
+    "fields": {
+      "provinsi": "51",
+      "nama": "KABUPATEN BULELENG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5171",
+    "fields": {
+      "provinsi": "51",
+      "nama": "KOTA DENPASAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5201",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KABUPATEN LOMBOK BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5202",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KABUPATEN LOMBOK TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5203",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KABUPATEN LOMBOK TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5204",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KABUPATEN SUMBAWA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5205",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KABUPATEN DOMPU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5206",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KABUPATEN BIMA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5207",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KABUPATEN SUMBAWA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5208",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KABUPATEN LOMBOK UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5271",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KOTA MATARAM"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5272",
+    "fields": {
+      "provinsi": "52",
+      "nama": "KOTA BIMA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5301",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN SUMBA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5302",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN SUMBA TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5303",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN KUPANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5304",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN TIMOR TENGAH SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5305",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN TIMOR TENGAH UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5306",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN BELU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5307",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN ALOR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5308",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN LEMBATA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5309",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN FLORES TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5310",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN SIKKA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5311",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN ENDE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5312",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN NGADA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5313",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN MANGGARAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5314",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN ROTE NDAO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5315",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN MANGGARAI BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5316",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN SUMBA TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5317",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN SUMBA BARAT DAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5318",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN NAGEKEO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5319",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN MANGGARAI TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5320",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN SABU RAIJUA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5321",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KABUPATEN MALAKA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "5371",
+    "fields": {
+      "provinsi": "53",
+      "nama": "KOTA KUPANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6101",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN SAMBAS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6102",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN BENGKAYANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6103",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN LANDAK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6104",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN MEMPAWAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6105",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN SANGGAU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6106",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN KETAPANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6107",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN SINTANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6108",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN KAPUAS HULU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6109",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN SEKADAU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6110",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN MELAWI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6111",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN KAYONG UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6112",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KABUPATEN KUBU RAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6171",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KOTA PONTIANAK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6172",
+    "fields": {
+      "provinsi": "61",
+      "nama": "KOTA SINGKAWANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6201",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN KOTAWARINGIN BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6202",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN KOTAWARINGIN TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6203",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN KAPUAS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6204",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN BARITO SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6205",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN BARITO UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6206",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN SUKAMARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6207",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN LAMANDAU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6208",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN SERUYAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6209",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN KATINGAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6210",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN PULANG PISAU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6211",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN GUNUNG MAS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6212",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN BARITO TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6213",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KABUPATEN MURUNG RAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6271",
+    "fields": {
+      "provinsi": "62",
+      "nama": "KOTA PALANGKA RAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6301",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN TANAH LAUT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6302",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN KOTA BARU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6303",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN BANJAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6304",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN BARITO KUALA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6305",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN TAPIN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6306",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN HULU SUNGAI SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6307",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN HULU SUNGAI TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6308",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN HULU SUNGAI UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6309",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN TABALONG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6310",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN TANAH BUMBU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6311",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KABUPATEN BALANGAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6371",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KOTA BANJARMASIN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6372",
+    "fields": {
+      "provinsi": "63",
+      "nama": "KOTA BANJAR BARU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6401",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KABUPATEN PASER"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6402",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KABUPATEN KUTAI BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6403",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KABUPATEN KUTAI KARTANEGARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6404",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KABUPATEN KUTAI TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6405",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KABUPATEN BERAU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6409",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KABUPATEN PENAJAM PASER UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6411",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KABUPATEN MAHAKAM HULU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6471",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KOTA BALIKPAPAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6472",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KOTA SAMARINDA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6474",
+    "fields": {
+      "provinsi": "64",
+      "nama": "KOTA BONTANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6501",
+    "fields": {
+      "provinsi": "65",
+      "nama": "KABUPATEN MALINAU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6502",
+    "fields": {
+      "provinsi": "65",
+      "nama": "KABUPATEN BULUNGAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6503",
+    "fields": {
+      "provinsi": "65",
+      "nama": "KABUPATEN TANA TIDUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6504",
+    "fields": {
+      "provinsi": "65",
+      "nama": "KABUPATEN NUNUKAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "6571",
+    "fields": {
+      "provinsi": "65",
+      "nama": "KOTA TARAKAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7101",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN BOLAANG MONGONDOW"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7102",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN MINAHASA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7103",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN KEPULAUAN SANGIHE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7104",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN KEPULAUAN TALAUD"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7105",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN MINAHASA SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7106",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN MINAHASA UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7107",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN BOLAANG MONGONDOW UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7108",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN SIAU TAGULANDANG BIARO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7109",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN MINAHASA TENGGARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7110",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN BOLAANG MONGONDOW SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7111",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KABUPATEN BOLAANG MONGONDOW TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7171",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KOTA MANADO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7172",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KOTA BITUNG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7173",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KOTA TOMOHON"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7174",
+    "fields": {
+      "provinsi": "71",
+      "nama": "KOTA KOTAMOBAGU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7201",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN BANGGAI KEPULAUAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7202",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN BANGGAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7203",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN MOROWALI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7204",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN POSO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7205",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN DONGGALA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7206",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN TOLI-TOLI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7207",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN BUOL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7208",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN PARIGI MOUTONG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7209",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN TOJO UNA-UNA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7210",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN SIGI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7211",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN BANGGAI LAUT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7212",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KABUPATEN MOROWALI UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7271",
+    "fields": {
+      "provinsi": "72",
+      "nama": "KOTA PALU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7301",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN KEPULAUAN SELAYAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7302",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN BULUKUMBA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7303",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN BANTAENG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7304",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN JENEPONTO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7305",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN TAKALAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7306",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN GOWA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7307",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN SINJAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7308",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN MAROS"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7309",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN PANGKAJENE DAN KEPULAUAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7310",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN BARRU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7311",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN BONE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7312",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN SOPPENG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7313",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN WAJO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7314",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN SIDENRENG RAPPANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7315",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN PINRANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7316",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN ENREKANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7317",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN LUWU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7318",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN TANA TORAJA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7322",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN LUWU UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7325",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN LUWU TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7326",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KABUPATEN TORAJA UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7371",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KOTA MAKASSAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7372",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KOTA PAREPARE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7373",
+    "fields": {
+      "provinsi": "73",
+      "nama": "KOTA PALOPO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7401",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN BUTON"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7402",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN MUNA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7403",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN KONAWE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7404",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN KOLAKA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7405",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN KONAWE SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7406",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN BOMBANA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7407",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN WAKATOBI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7408",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN KOLAKA UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7409",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN BUTON UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7410",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN KONAWE UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7411",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN KOLAKA TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7412",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN KONAWE KEPULAUAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7413",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN MUNA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7414",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN BUTON TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7415",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KABUPATEN BUTON SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7471",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KOTA KENDARI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7472",
+    "fields": {
+      "provinsi": "74",
+      "nama": "KOTA BAUBAU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7501",
+    "fields": {
+      "provinsi": "75",
+      "nama": "KABUPATEN BOALEMO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7502",
+    "fields": {
+      "provinsi": "75",
+      "nama": "KABUPATEN GORONTALO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7503",
+    "fields": {
+      "provinsi": "75",
+      "nama": "KABUPATEN POHUWATO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7504",
+    "fields": {
+      "provinsi": "75",
+      "nama": "KABUPATEN BONE BOLANGO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7505",
+    "fields": {
+      "provinsi": "75",
+      "nama": "KABUPATEN GORONTALO UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7571",
+    "fields": {
+      "provinsi": "75",
+      "nama": "KOTA GORONTALO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7601",
+    "fields": {
+      "provinsi": "76",
+      "nama": "KABUPATEN MAJENE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7602",
+    "fields": {
+      "provinsi": "76",
+      "nama": "KABUPATEN POLEWALI MANDAR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7603",
+    "fields": {
+      "provinsi": "76",
+      "nama": "KABUPATEN MAMASA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7604",
+    "fields": {
+      "provinsi": "76",
+      "nama": "KABUPATEN MAMUJU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7605",
+    "fields": {
+      "provinsi": "76",
+      "nama": "KABUPATEN MAMUJU UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "7606",
+    "fields": {
+      "provinsi": "76",
+      "nama": "KABUPATEN MAMUJU TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8101",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KABUPATEN MALUKU TENGGARA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8102",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KABUPATEN MALUKU TENGGARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8103",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KABUPATEN MALUKU TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8104",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KABUPATEN BURU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8105",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KABUPATEN KEPULAUAN ARU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8106",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KABUPATEN SERAM BAGIAN BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8107",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KABUPATEN SERAM BAGIAN TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8108",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KABUPATEN MALUKU BARAT DAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8109",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KABUPATEN BURU SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8171",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KOTA AMBON"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8172",
+    "fields": {
+      "provinsi": "81",
+      "nama": "KOTA TUAL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8201",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KABUPATEN HALMAHERA BARAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8202",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KABUPATEN HALMAHERA TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8203",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KABUPATEN KEPULAUAN SULA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8204",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KABUPATEN HALMAHERA SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8205",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KABUPATEN HALMAHERA UTARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8206",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KABUPATEN HALMAHERA TIMUR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8207",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KABUPATEN PULAU MOROTAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8208",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KABUPATEN PULAU TALIABU"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8271",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KOTA TERNATE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "8272",
+    "fields": {
+      "provinsi": "82",
+      "nama": "KOTA TIDORE KEPULAUAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9101",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN FAKFAK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9102",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN KAIMANA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9103",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN TELUK WONDAMA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9104",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN TELUK BINTUNI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9105",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN MANOKWARI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9106",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN SORONG SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9107",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN SORONG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9108",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN RAJA AMPAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9109",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN TAMBRAUW"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9110",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN MAYBRAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9111",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN MANOKWARI SELATAN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9112",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KABUPATEN PEGUNUNGAN ARFAK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9171",
+    "fields": {
+      "provinsi": "91",
+      "nama": "KOTA SORONG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9401",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN MERAUKE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9402",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN JAYAWIJAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9403",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN JAYAPURA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9404",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN NABIRE"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9408",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN KEPULAUAN YAPEN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9409",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN BIAK NUMFOR"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9410",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN PANIAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9411",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN PUNCAK JAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9412",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN MIMIKA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9413",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN BOVEN DIGOEL"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9414",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN MAPPI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9415",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN ASMAT"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9416",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN YAHUKIMO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9417",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN PEGUNUNGAN BINTANG"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9418",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN TOLIKARA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9419",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN SARMI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9420",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN KEEROM"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9426",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN WAROPEN"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9427",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN SUPIORI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9428",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN MAMBERAMO RAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9429",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN NDUGA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9430",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN LANNY JAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9431",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN MAMBERAMO TENGAH"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9432",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN YALIMO"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9433",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN PUNCAK"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9434",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN DOGIYAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9435",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN INTAN JAYA"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9436",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KABUPATEN DEIYAI"
+    }
+  },
+  {
+    "model": "wilayah.kota",
+    "pk": "9471",
+    "fields": {
+      "provinsi": "94",
+      "nama": "KOTA JAYAPURA"
+    }
+  }
+]

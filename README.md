@@ -1,6 +1,6 @@
-# rejam Backend — Django
+# Re:Jam Backend — Django
 
-REST API for the rejam app built with Django + Django REST Framework + PostgreSQL.
+REST API for the Re:Jam app built with Django + Django REST Framework + PostgreSQL.
 
 ## Stack
 
@@ -29,7 +29,8 @@ rejam-django/
 ├── apps/
 │   ├── users/               # Custom User model + auth
 │   ├── bands/               # Band, Membership, Song
-│   └── messaging/           # Message model
+│   ├── messaging/           # Message model
+│   └── wilayah/             # Provinsi, Kota, Kecamatan (region data)
 ├── requirements.txt
 ├── Dockerfile
 └── docker-compose.yml
@@ -79,6 +80,35 @@ From the admin panel you can:
 - **Manage users** — view all users, reset passwords
 - **Manage memberships** — change roles (Invited / Member / Admin / Declined)
 - **View messages** — read all chat history per band
+
+---
+
+## Wilayah (Region Data: Provinsi / Kota / Kecamatan)
+
+The `wilayah` app holds Indonesia's administrative region data (province, kota/kabupaten, kecamatan), based on Kemendagri's official codes. This backs the kota/kecamatan dropdowns on signup and profile.
+
+**Docker:**
+```bash
+docker compose run --rm api python manage.py makemigrations wilayah
+docker compose run --rm api python manage.py migrate
+
+# Load order matters — provinsi before kota before kecamatan (FK dependency)
+docker compose run --rm api python manage.py loaddata provinsi.json
+docker compose run --rm api python manage.py loaddata kota.json
+docker compose run --rm api python manage.py loaddata kecamatan.json
+```
+
+**Without Docker:**
+```bash
+python manage.py makemigrations wilayah
+python manage.py migrate
+
+python manage.py loaddata provinsi.json
+python manage.py loaddata kota.json
+python manage.py loaddata kecamatan.json
+```
+
+Fixture files (`provinsi.json`, `kota.json`, `kecamatan.json`) should live in `apps/wilayah/fixtures/` so Django's `loaddata` can find them automatically.
 
 ---
 
