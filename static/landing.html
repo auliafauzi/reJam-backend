@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Re:Jam — Temukan Band-mu</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    :root {
+      --red: #e0635f;
+      --red-dark: #99332f;
+      --red-dim: rgba(224, 99, 95, 0.15);
+      --red-border: rgba(224, 99, 95, 0.35);
+      --bg-app: #1a1311;
+      --bg-page: #0d0b09;
+      --bg-card: #2a2220;
+      --bg-card2: #221a18;
+      --border: #3a3230;
+      --border-mid: #4a4240;
+      --text-white: #f0e8d4;
+      --text-muted: #aaa;
+      --text-dim: #777;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-white);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+    .logo { font-size: 20px; font-weight: 700; color: var(--text-white); display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+    .nav-cta {
+      background: var(--red);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 48px;
+      padding: 20px 0 80px;
+    }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--red);
+      background: var(--red-dim);
+      border: 1px solid var(--red-border);
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span { color: var(--red); }
+    .hero p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin-bottom: 28px;
+    }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(224, 99, 95, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 0.5px solid var(--border-mid);
+      color: var(--text-white);
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── PHONE MOCKUP (reuses the real app's screen structure) ── */
+    .hero-visual { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .phone-frame {
+      width: 260px;
+      height: 540px;
+      background: var(--bg-app);
+      border-radius: 32px;
+      border: 2px solid #222;
+      overflow: hidden;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+    .mock-screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+    }
+    .mock-screen.active { display: flex; }
+
+    .mockup-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-card2);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .mockup-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .mockup-tab i { font-size: 15px; }
+    .mockup-tab.active { background: var(--red); color: #fff; }
+
+    .mock-header { padding: 18px 16px 10px; flex-shrink: 0; }
+    .mock-header h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .mock-header p { font-size: 11px; color: var(--text-dim); }
+    .mock-body { flex: 1; padding: 4px 14px; overflow: hidden; }
+    .mock-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mock-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--red); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; color: #fff; font-weight: 700;
+    }
+    .mock-card-text { flex: 1; min-width: 0; }
+    .mock-card-text .t1 { font-size: 12.5px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+    .mock-card-text .t2 { font-size: 11px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mock-badge {
+      width: 16px; height: 16px; border-radius: 8px; background: var(--red);
+      color: #fff; font-size: 9px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .mock-navbar {
+      display: flex;
+      border-top: 0.5px solid rgba(255,255,255,0.07);
+      background: rgba(14,11,8,0.96);
+      padding: 10px 0 14px;
+      flex-shrink: 0;
+    }
+    .mock-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-dim); }
+    .mock-nav-item.active { color: var(--red); }
+    .mock-nav-item i { font-size: 17px; }
+    .mock-nav-item span { font-size: 8.5px; }
+
+    /* ── Band card mockup (expanded) ── */
+    .mock-band-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .mock-band-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .mock-band-name { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .mock-band-loc { font-size: 11px; color: var(--text-dim); display: flex; align-items: center; gap: 4px; }
+    .mock-level-badge {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
+      color: var(--red); background: var(--red-dim); border: 1px solid var(--red-border);
+      padding: 3px 8px; border-radius: 8px; flex-shrink: 0;
+    }
+    .mock-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .mock-chip {
+      font-size: 10.5px; color: #ddd; background: var(--bg-card2);
+      border: 0.5px solid var(--border); padding: 4px 10px; border-radius: 20px;
+    }
+    .mock-section-tag {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+      color: #666; margin-bottom: 8px;
+    }
+    .mock-role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .mock-role-slot {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg-card2); border: 0.5px solid var(--border);
+      border-radius: 10px; padding: 8px;
+    }
+    .mock-role-slot.empty { border-style: dashed; }
+    .mock-role-avatar {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--red); display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: #fff; font-weight: 700;
+    }
+    .mock-role-slot.empty .mock-role-avatar {
+      background: transparent; border: 1px dashed var(--border-mid); color: var(--text-dim);
+    }
+    .mock-role-info .role-label { font-size: 8.5px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.3px; }
+    .mock-role-info .role-name { font-size: 11px; color: #eee; font-weight: 600; }
+    .mock-role-info .role-name.muted { color: var(--text-dim); font-weight: 400; font-style: italic; }
+    .mock-rehearsal-line {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; color: #ccc; margin-bottom: 12px;
+    }
+    .mock-rehearsal-line i { color: var(--red); font-size: 13px; }
+    .mock-song-item {
+      font-size: 11px; color: #ccc; padding: 6px 0;
+      border-bottom: 0.5px solid var(--border);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .mock-song-item i { color: var(--text-dim); font-size: 12px; }
+
+    /* ── Login mockup ── */
+    .mock-login-body {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px 24px; text-align: center;
+    }
+    .mock-logo-mark {
+      width: 46px; height: 46px; border-radius: 50%; background: var(--red);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(224, 99, 95, 0.4);
+    }
+    .mock-logo-mark i { font-size: 22px; color: #fff; }
+    .mock-brand-name { font-size: 19px; font-weight: 700; color: var(--text-white); margin-bottom: 6px; }
+    .mock-brand-desc { font-size: 10.5px; color: #9a8878; max-width: 190px; margin-bottom: 22px; line-height: 1.6; }
+    .mock-login-form { width: 100%; }
+    .mock-input {
+      width: 100%; background: var(--bg-card); border: 0.5px solid var(--border);
+      color: var(--text-dim); padding: 10px 12px; border-radius: 9px;
+      font-size: 11px; margin-bottom: 9px; text-align: left;
+    }
+    .mock-login-btn {
+      width: 100%; background: var(--red); color: #fff; border: none;
+      border-radius: 9px; padding: 11px; font-size: 12px; font-weight: 600;
+      box-shadow: 0 4px 14px rgba(224, 99, 95, 0.3); margin-top: 4px;
+    }
+    .mock-login-alt { font-size: 10.5px; color: #7a6a5a; margin-top: 14px; }
+    .mock-login-alt b { color: var(--red); font-weight: 600; }
+
+    /* ── FEATURES ── */
+    .section { padding: 60px 0; }
+    .section-head { text-align: center; max-width: 520px; margin: 0 auto 44px; }
+    .section-head .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 10px; display: block;
+    }
+    .section-head h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+    .section-head p { color: var(--text-muted); font-size: 14px; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--bg-card2);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 22px;
+    }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--red-dim); border: 1px solid var(--red-border);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .feature-icon i { font-size: 20px; color: var(--red); }
+    .feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .feature-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--bg-card2);
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+      text-align: center;
+      padding: 64px 24px;
+    }
+    .cta-section h2 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+    .cta-section p { color: var(--text-muted); font-size: 14px; max-width: 440px; margin: 0 auto 28px; }
+    .cta-note { font-size: 12px; color: var(--text-dim); margin-top: 16px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    footer a { color: var(--text-muted); }
+    footer a:hover { color: var(--red); }
+    .footer-links { margin-bottom: 10px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .hero { padding-top: 32px; flex-direction: column-reverse; }
+      .hero h1 { font-size: 32px; }
+      .hero-text, .hero-visual { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="logo-dot"></span> Re:Jam</div>
+      <a href="https://api.rejam.click/static/tester-join.html" class="nav-cta">Jadi Tester</a>
+    </nav>
+  </div>
+
+  <header class="wrap hero">
+    <div class="hero-text">
+      <span class="hero-tag">Sedang Dalam Tahap Testing</span>
+      <h1>Temukan teman bermain musik.<br>Mulai <span>jamming</span> hari ini.</h1>
+      <p>Re:Jam mempertemukan kalian para penghobby musik dan musisi amatir dan mengumpulkan dalam format band berdasarkan instrumen, genre, dan lokasi — supaya kamu nggak perlu kesulitan lagi cari partner bermusik.</p>
+      <div class="btn-row">
+        <a href="https://api.rejam.click/static/tester-join.html" class="btn-primary"><i class="ti ti-rocket"></i> Jadi Tester Awal</a>
+        <a href="#fitur" class="btn-ghost"><i class="ti ti-arrow-down"></i> Lihat Fitur</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone-frame">
+
+        <!-- Chats screen -->
+        <div class="mock-screen active" data-screen="chats">
+          <div class="mock-header">
+            <h3>Chats</h3>
+            <p>Percakapan dengan band-band yang mengundangmu.</p>
+          </div>
+          <div class="mock-body">
+            <div class="mock-card">
+              <div class="mock-avatar">A</div>
+              <div class="mock-card-text">
+                <div class="t1">Senja Antasari Atas</div>
+                <div class="t2">Menunggu balasanmu</div>
+              </div>
+              <div class="mock-badge">3</div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-avatar">T</div>
+              <div class="mock-card-text">
+                <div class="t1">Terea Andromeda</div>
+                <div class="t2">Menunggu balasanmu</div>
+              </div>
+              <div class="mock-badge">3</div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-avatar">S</div>
+              <div class="mock-card-text">
+                <div class="t1">Bantul Berbisik</div>
+                <div class="t2">Ayo jadwalkan latihan minggu ini!</div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-navbar">
+            <div class="mock-nav-item active"><i class="ti ti-message-circle"></i><span>Chats</span></div>
+            <div class="mock-nav-item"><i class="ti ti-music"></i><span>Jam</span></div>
+            <div class="mock-nav-item"><i class="ti ti-headphones"></i><span>Support</span></div>
+            <div class="mock-nav-item"><i class="ti ti-user"></i><span>Profile</span></div>
+          </div>
+        </div>
+
+        <!-- Jam (band) screen — expanded band card -->
+        <div class="mock-screen" data-screen="band">
+          <div class="mock-header">
+            <h3>Jam</h3>
+            <p>Band yang sedang kamu ikuti.</p>
+          </div>
+          <div class="mock-body">
+            <div class="mock-band-card">
+              <div class="mock-band-top">
+                <div>
+                  <div class="mock-band-name">Bantul Bermusik</div>
+                  <div class="mock-band-loc"><i class="ti ti-map-pin"></i> Kota Yogyakarta</div>
+                </div>
+                <span class="mock-level-badge">Intermediate</span>
+              </div>
+              <div class="mock-chip-row">
+                <span class="mock-chip">Pop</span>
+                <span class="mock-chip">Indie</span>
+                <span class="mock-chip">Akustik</span>
+              </div>
+
+              <div class="mock-section-tag">Formasi</div>
+              <div class="mock-role-grid">
+                <div class="mock-role-slot">
+                  <div class="mock-role-avatar">R</div>
+                  <div class="mock-role-info">
+                    <div class="role-label">Vokalis</div>
+                    <div class="role-name">Rara</div>
+                  </div>
+                </div>
+                <div class="mock-role-slot">
+                  <div class="mock-role-avatar">D</div>
+                  <div class="mock-role-info">
+                    <div class="role-label">Gitaris</div>
+                    <div class="role-name">Dimas</div>
+                  </div>
+                </div>
+                <div class="mock-role-slot empty">
+                  <div class="mock-role-avatar"><i class="ti ti-plus"></i></div>
+                  <div class="mock-role-info">
+                    <div class="role-label">Bassist</div>
+                    <div class="role-name muted">Belum diisi</div>
+                  </div>
+                </div>
+                <div class="mock-role-slot">
+                  <div class="mock-role-avatar">B</div>
+                  <div class="mock-role-info">
+                    <div class="role-label">Drummer</div>
+                    <div class="role-name">Bagas</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mock-rehearsal-line">
+                <i class="ti ti-calendar-event"></i> Sabtu, 19:00 · Studio Nada Jaya
+              </div>
+
+              <div class="mock-section-tag">Songlist</div>
+              <div class="mock-song-item"><i class="ti ti-music"></i> Sheila On 7 — Dan</div>
+              <div class="mock-song-item"><i class="ti ti-music"></i> Payung Teduh — Akad</div>
+            </div>
+          </div>
+          <div class="mock-navbar">
+            <div class="mock-nav-item"><i class="ti ti-message-circle"></i><span>Chats</span></div>
+            <div class="mock-nav-item active"><i class="ti ti-music"></i><span>Jam</span></div>
+            <div class="mock-nav-item"><i class="ti ti-headphones"></i><span>Support</span></div>
+            <div class="mock-nav-item"><i class="ti ti-user"></i><span>Profile</span></div>
+          </div>
+        </div>
+
+        <!-- Login screen -->
+        <div class="mock-screen" data-screen="login">
+          <div class="mock-login-body">
+            <div class="mock-logo-mark"><i class="ti ti-guitar-pick"></i></div>
+            <div class="mock-brand-name">Re:Jam</div>
+            <div class="mock-brand-desc">Temukan musisi dan band yang cocok denganmu, berdasarkan instrumen, genre, dan lokasi.</div>
+            <div class="mock-login-form">
+              <div class="mock-input">Email atau nomor HP</div>
+              <div class="mock-input">Password</div>
+              <div class="mock-login-btn">Masuk</div>
+            </div>
+            <div class="mock-login-alt">Belum punya akun? <b>Daftar</b></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mockup-tabs">
+        <button class="mockup-tab active" data-target="chats"><i class="ti ti-message-circle"></i> Chat</button>
+        <button class="mockup-tab" data-target="band"><i class="ti ti-music"></i> Jam</button>
+        <button class="mockup-tab" data-target="login"><i class="ti ti-login"></i> Login</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="fitur">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Fitur</span>
+        <h2>Semua yang kamu butuh untuk mulai ngeband</h2>
+        <p>Dirancang untuk kalian para musisi dan penghobby musik amatir yang cari partner jamming.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="ti ti-guitar-pick"></i></div>
+          <h3>Matchmaking Instrumen &amp; Genre</h3>
+          <p>Ketemu musisi lain berdasarkan alat musik yang kamu kuasai dan genre yang kamu minati.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="ti ti-message-circle-2"></i></div>
+          <h3>Chat Fitur</h3>
+          <p>Penggunaan Re:Jam berbasis fitur chat, sangat mudah untuk mulai join hari ini juga</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="ti ti-map-pin"></i></div>
+          <h3>Berbasis Lokasi</h3>
+          <p>Cari band atau personel di kota dan kecamatan yang sama, biar latihan bareng jadi gampang.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="ti ti-calendar-event"></i></div>
+          <h3>Jadwal Latihan</h3>
+          <p>Atur preferensi waktu nge-jam supaya band bisa nemuin jadwal yang cocok buat semua orang.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="ti ti-trophy"></i></div>
+          <h3>Level Skill</h3>
+          <p>Re:Jam pastikan kalian ketemu partner jamming yang selevel.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="ti ti-list-details"></i></div>
+          <h3>Kelola Band</h3>
+          <p>Atur formasi, songlist, dan detail band kamu semua dari satu tempat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Dalam Fase Testing di Play Store</h2>
+    <p>Re:Jam masih dalam fase testing tertutup. Daftar sekarang untuk jadi salah satu yang pertama coba, dan bantu kami membuat Re:Jam lebih baik sebelum rilis publik.</p>
+    <a href="https://api.rejam.click/static/tester-join.html" class="btn-primary"><i class="ti ti-rocket"></i> Daftar Jadi Tester</a>
+    <div class="cta-note">Tersedia untuk Android saat ini. Pengguna iPhone bisa daftar juga — kami akan hubungi saat siap.</div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://api.rejam.click/static/legal/privacy-policy.html">Kebijakan Privasi</a>
+      <a href="https://api.rejam.click/static/tester-join.html">Jadi Tester</a>
+      <a href="mailto:support@rejam.click">Kontak</a>
+    </div>
+    © 2026 Re:Jam. All rights reserved.
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.mockup-tab');
+    const screens = document.querySelectorAll('.mock-screen');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-target');
+
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        screens.forEach((s) => {
+          s.classList.toggle('active', s.getAttribute('data-screen') === target);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
