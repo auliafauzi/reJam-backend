@@ -15,7 +15,7 @@ def _chunked_line_display(items, chunk_size=5):
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
-    list_per_page = 10
+    list_per_page = 8
 
     @admin.display(description="Genre")
     def genre_display(self, obj):
