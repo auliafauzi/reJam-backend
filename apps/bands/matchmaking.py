@@ -116,7 +116,9 @@ def run_matchmaking_for_band(band):
     if not vacant_roles:
         return
 
-    users = User.objects.filter(onboarding_complete=True)
+    users = User.objects.filter(
+        onboarding_complete=True, is_superuser=False, is_staff=False
+    )
     for user in users:
         role = user_matches_band(user, band, vacant_roles)
         if role:
@@ -126,6 +128,11 @@ def run_matchmaking_for_band(band):
 def run_matchmaking_for_user(user):
     """Find matching bands for a newly onboarded user."""
     from .models import Band
+
+    # Superusers/staff manage the platform — they shouldn't be matched into
+    # bands as if they were regular musicians.
+    if user.is_superuser or user.is_staff:
+        return
 
     bands = Band.objects.all()
     for band in bands:
