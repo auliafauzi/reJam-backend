@@ -3,9 +3,26 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from .models import User
 
 
+def _chunked_line_display(items, chunk_size=5):
+    lines = [
+        ", ".join(items[i:i + chunk_size])
+        for i in range(0, len(items), chunk_size)
+    ]
+    return format_html_join(
+        "<br>", '<span style="white-space: nowrap;">{}</span>', ((line,) for line in lines)
+    )
+
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
     list_per_page = 10
+
+    @admin.display(description="Genre")
+    def genre_display(self, obj):
+        return _chunked_line_display(obj.genre)
+ 
+    @admin.display(description="Alat Musik")
+    def alatmusik_display(self, obj):
+        return _chunked_line_display(obj.alatmusik)
 
     # Every field on the User model except `groups` and `user_permissions`
     # (many-to-many fields — Django's list_display can't render these;
@@ -21,9 +38,9 @@ class UserAdmin(BaseUserAdmin):
         # "last_name",      
         # "avatar_color",
         "gender",
-        "alatmusik",
+        "alatmusik_display",
         "alatmusik_utama",
-        "genre",
+        "genre_display",
         "genre_utama",
         "level",
         # "performance_experience",
