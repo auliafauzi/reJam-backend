@@ -65,7 +65,7 @@ class UserAdmin(BaseUserAdmin):
         "agreed_at",
     )
 
-    list_filter = ("gender", "level", "subscription", "onboarding_complete", "performance_experience", "rehearsal_preference")
+    list_filter = ("gender", "level", "subscription", "onboarding_complete", "kota", "kota2", "alatmusik_utama","genre_utama" ,"rehearsal_preference")
     search_fields = ("username", "nama", "nama_panggung", "email", "phone", "rehearsal_preference")
 
     fieldsets = BaseUserAdmin.fieldsets + (
