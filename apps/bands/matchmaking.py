@@ -29,8 +29,15 @@ def get_vacant_roles(band):
     return vacant
 
 
+def user_matches_role_primary(user, role):
+    """Check if user's primary instrument (alatmusik_utama) matches a given role."""
+    keywords = ROLE_INSTRUMENT_MAP.get(role, [])
+    primary = (user.alatmusik_utama or "").lower()
+    return primary in keywords
+
+
 def user_matches_role(user, role):
-    """Check if user's instruments match a given role."""
+    """Check if any of user's instruments (full array) match a given role."""
     keywords = ROLE_INSTRUMENT_MAP.get(role, [])
     user_instruments = [i.lower() for i in (user.alatmusik or [])]
     return any(k in user_instruments for k in keywords)
@@ -56,7 +63,12 @@ def user_matches_band(user, band, vacant_roles):
         if not set(band_prefs) & set(user_prefs):
             return None
 
-    # Must fill at least one vacant role
+    # Prioritize the user's primary instrument (alatmusik_utama) — only fall
+    # back to checking the full alatmusik array if no vacant role matches it.
+    for role in vacant_roles:
+        if user_matches_role_primary(user, role):
+            return role
+
     for role in vacant_roles:
         if user_matches_role(user, role):
             return role
