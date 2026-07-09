@@ -47,7 +47,7 @@ class BandAdminForm(forms.ModelForm):
 @admin.register(Band)
 class BandAdmin(admin.ModelAdmin):
     form = BandAdminForm
-    list_display = ["nama", "status_request_hapus", "genre", "kota", "kecamatan", "level", "admin", "created_at"]
+    list_display = ["nama", "delete_request", "genre", "kota", "kecamatan", "level", "admin", "created_at"]
     search_fields = ["nama", "genre", "kota"]
     list_filter = ["level", "delete_request"]
     autocomplete_fields = ["vokalis", "gitaris", "bassist", "drummer", "admin"]
@@ -71,7 +71,7 @@ class BandAdmin(admin.ModelAdmin):
         
         super().save_model(request, obj, form, change)
 
-    def status_request_hapus(self, obj):
+    def delete_request(self, obj):
         if obj.delete_request:
             return format_html(
                 '<span style="color: #fff; background: #dc2626; padding: 4px 8px; '
@@ -79,7 +79,7 @@ class BandAdmin(admin.ModelAdmin):
             )
         return format_html('<span style="color: #94a3b8;">Normal</span>')
 
-    status_request_hapus.short_description = "Status Request"
+    delete_request.short_description = "Status Request"
 
 
 @admin.register(Conversation)
