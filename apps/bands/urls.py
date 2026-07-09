@@ -8,5 +8,5 @@ urlpatterns = [
     path("<uuid:band_id>/conversation/", views.get_conversation, name="band-conversation"),
     path("genres/", views.genre_list, name="genre-list"),
     path("instruments/", views.instrument_list, name="instrument-list"),
-    path("bands/<uuid:band_id>/request-delete/", request_band_delete, name="request-delete"),
+    path("bands/<uuid:band_id>/request-delete/", views.request_band_delete, name="request-delete"),
 ]
