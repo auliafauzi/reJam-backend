@@ -152,5 +152,5 @@ def request_band_delete(request, band_id):
     band.delete_request = True
     band.save()
     
-    return Response({"message": "Request penghapusan telah dikirim ke admin."})
+    # return Response({"message": "Request penghapusan telah dikirim ke admin."})
     return Response({"message": "Request penghapusan telah dikirim ke admin.\n band.created_by_id= " + band.created_by_id + "request.user.id= " + request.user.id})
