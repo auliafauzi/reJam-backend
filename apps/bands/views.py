@@ -142,7 +142,7 @@ def request_band_delete(request, band_id):
         return Response({"error": "Band not found"}, status=404)
 
     # Validasi: Hanya admin band yang boleh minta hapus
-    band = Band.objects.get(pk=band_id)
+    # band = Band.objects.get(pk=band_id)
     if band.created_by_id != request.user.id:
         return Response({"error": "Hanya admin band yang dapat mengajukan penghapusan."}, status=403)
         # return Response({"error": "Hanya admin band yang dapat mengajukan penghapusan.\n band.created_by_id= " + band.created_by_id + "request.user.id= " + request.user.id}, status=403)
