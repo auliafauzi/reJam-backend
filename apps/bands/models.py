@@ -7,9 +7,9 @@ from django.contrib.postgres.fields import ArrayField
 class Band(models.Model):
     class Level(models.TextChoices):
         BEGINNER = "beginner", "Beginner"
+        EARLY_INTERMEDIATE = "early_intermediate", "Early Intermediate"
         INTERMEDIATE = "intermediate", "Intermediate"
         ADVANCED = "advanced", "Advanced"
-        PROFESSIONAL = "professional", "Professional"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     nama = models.CharField(max_length=100)
@@ -52,6 +52,14 @@ class Band(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, 
+        on_delete=models.CASCADE, 
+        related_name='created_bands',
+        null=True, 
+        blank=True
+    )
 
     class Meta:
         db_table = "bands"

@@ -33,9 +33,9 @@ class BandSerializer(serializers.ModelSerializer):
             "songlist",
             "unread_count", "conversation_id", "has_replied",
             "conversation_status", "invited_role",
-            "created_at", "updated_at",
+            "created_at", "updated_at", "created_by",
         ]
-        read_only_fields = ["id", "created_at", "updated_at"]
+        read_only_fields = ["id", "created_at", "updated_at", "created_by"]
 
     def get_unread_count(self, obj):
         request = self.context.get("request")

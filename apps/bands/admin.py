@@ -57,6 +57,19 @@ class BandAdmin(admin.ModelAdmin):
         ("Rehearsal", {"fields": ("rehersal_place", "rehersal_datetime", "rehearsal_preference")}),
         ("Songlist", {"fields": ("songlist",)}),
     )
+    # Tambahkan metode ini untuk menangani otomatisasi Admin
+    def save_model(self, request, obj, form, change):
+        # Jika ini adalah pembuatan data baru dan field admin kosong
+        if not change and not obj.admin:
+            try:
+                # Menggunakan ID Superadmin yang Anda berikan
+                superadmin = User.objects.get(pk='4209a145-3600-4cc2-8c1e-b26dabe360c8')
+                obj.admin = superadmin
+            except User.DoesNotExist:
+                # Fallback jika user tidak ditemukan, biarkan null
+                pass
+        
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(Conversation)

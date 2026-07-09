@@ -25,10 +25,17 @@ def band_list(request):
         bands = Band.objects.filter(id__in=band_ids).prefetch_related("conversations")
         return Response(BandSerializer(bands, many=True, context={"request": request}).data)
 
-    serializer = BandWriteSerializer(data=request.data)
-    serializer.is_valid(raise_exception=True)
-    band = serializer.save(admin=request.user)
-    return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
+    if request.method == "POST":
+        # 1. Validasi Keamanan: Pastikan user hanya punya 1 band
+        if Band.objects.filter(created_by=request.user).exists():
+            return Response(
+                {"detail": "Satu user hanya dapat membuat 1 band, hapus band anda sebelumnya jika kamu ingin membuat band baru."},
+                status=status.HTTP_400_BAD_REQUEST
+                )
+        serializer = BandWriteSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        band = serializer.save(created_by=request.user)
+        return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
 
 
 @api_view(["GET", "PATCH", "DELETE"])
