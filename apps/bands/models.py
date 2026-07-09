@@ -60,6 +60,7 @@ class Band(models.Model):
         null=True, 
         blank=True
     )
+    delete_request = models.BooleanField(default=False)
 
     class Meta:
         db_table = "bands"

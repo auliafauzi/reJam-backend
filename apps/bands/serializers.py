@@ -33,7 +33,7 @@ class BandSerializer(serializers.ModelSerializer):
             "songlist",
             "unread_count", "conversation_id", "has_replied",
             "conversation_status", "invited_role",
-            "created_at", "updated_at", "created_by",
+            "created_at", "updated_at", "created_by", "delete_request"
         ]
         read_only_fields = ["id", "created_at", "updated_at", "created_by"]
 
