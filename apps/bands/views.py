@@ -132,3 +132,21 @@ def instrument_list(request):
     from .models import Instrument
     instruments = Instrument.objects.filter(is_active=True).values_list("name", flat=True)
     return Response(list(instruments))
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def request_band_delete(request, band_id):
+    try:
+        band = Band.objects.get(pk=band_id)
+    except Band.DoesNotExist:
+        return Response({"error": "Band not found"}, status=404)
+
+    # Validasi: Hanya admin band yang boleh minta hapus
+    if band.created_by != request.user.id:
+        return Response({"error": "Hanya admin band yang dapat mengajukan penghapusan."}, status=403)
+
+    # Set status delete_request
+    band.delete_request = True
+    band.save()
+    
+    return Response({"message": "Request penghapusan telah dikirim ke admin."})
