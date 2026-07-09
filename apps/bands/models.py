@@ -16,7 +16,7 @@ class Band(models.Model):
     genre = ArrayField(models.CharField(max_length=50), default=list, blank=True)
     kota = models.CharField(max_length=100, blank=True, default="")
     kecamatan = models.CharField(max_length=100, blank=True, default="")
-    level = models.CharField(max_length=15, choices=Level.choices, blank=True, default="")
+    level = models.CharField(max_length=30, choices=Level.choices, blank=True, default="")
 
     # Band roles — FK to User, nullable (slot not yet filled)
     vokalis = models.ForeignKey(
