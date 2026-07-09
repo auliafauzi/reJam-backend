@@ -143,7 +143,7 @@ def request_band_delete(request, band_id):
 
     # Validasi: Hanya admin band yang boleh minta hapus
     if band.created_by != request.user.id:
-        return Response({"error": "Hanya admin band yang dapat mengajukan penghapusan."}, status=403)
+        return Response({"error": "Hanya admin band yang dapat mengajukan penghapusan.\n band.created_by= " + band.created_by + "request.user.id= " + request.user.id}, status=403)
 
     # Set status delete_request
     band.delete_request = True
