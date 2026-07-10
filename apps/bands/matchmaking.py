@@ -112,8 +112,8 @@ def run_force_matchmaking(band, role):
         onboarding_complete=True, is_superuser=False, is_staff=False
     )
     try: 
-        send_invitation(band,user,role)
-        return band,user,role
+        send_invitation(band,users,role)
+        return band,users,role
     except:
         return "fail", "faiil", "fail"
 
