@@ -181,8 +181,11 @@ def force_match(request, band_id):
     # if instrumen in role_mapping:
     #     role_field = role_mapping[instrumen]
     #     band_data[role_field] = request.user
-
-    run_force_matchmaking(band, instrumen)
+    try:
+        run_force_matchmaking(band, instrumen)
+        return Response({"message": "Force Match Success."})
+    except:
+        return Response({"message": "Force Match Gagal."})
 
 
 
