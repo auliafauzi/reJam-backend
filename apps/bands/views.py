@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from .models import Band, Conversation
 from .serializers import BandSerializer, BandWriteSerializer, ConversationSerializer
 from apps.messaging.models import Message
-from .matcmaking import run_force_matchmaking
+from .matchmaking import run_force_matchmaking
 
 
 # ── Bands ─────────────────────────────────────────────────────────────────────
