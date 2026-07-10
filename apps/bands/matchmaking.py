@@ -111,7 +111,11 @@ def run_force_matchmaking(band, role):
     users = User.objects.filter(
         onboarding_complete=True, is_superuser=False, is_staff=False
     )
-    send_invitation(band,user,role)
+    try: 
+        send_invitation(band,user,role)
+        return band,user,role
+    except:
+        return "fail", "faiil", "fail"
 
 
 def run_matchmaking_for_band(band):
