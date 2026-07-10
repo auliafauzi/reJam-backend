@@ -110,8 +110,8 @@ def send_invitation(band, user, role):
 def run_force_matchmaking(band, role):
     users = User.objects.filter(
         onboarding_complete=True, is_superuser=False, is_staff=False
-    send_invitation(band,user,role)
     )
+    send_invitation(band,user,role)
 
 
 def run_matchmaking_for_band(band):
