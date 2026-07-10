@@ -9,4 +9,5 @@ urlpatterns = [
     path("genres/", views.genre_list, name="genre-list"),
     path("instruments/", views.instrument_list, name="instrument-list"),
     path("<uuid:band_id>/request-delete/", views.request_band_delete, name="request-delete"),
+    path("<uuid:band_id>/force-match/", views.force_match, name="force-match"),
 ]

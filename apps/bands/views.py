@@ -6,6 +6,7 @@ from rest_framework.response import Response
 from .models import Band, Conversation
 from .serializers import BandSerializer, BandWriteSerializer, ConversationSerializer
 from apps.messaging.models import Message
+from .matcmaking import run_force_matchmaking
 
 
 # ── Bands ─────────────────────────────────────────────────────────────────────
@@ -144,7 +145,7 @@ def request_band_delete(request, band_id):
     # Validasi: Hanya admin band yang boleh minta hapus
     # band = Band.objects.get(pk=band_id)
     if band.created_by_id != request.user.id:
-        return Response({"error": "Hanya admin band yang dapat mengajukan penghapusan."}, status=403)
+        return Response({"error": "Hanya creator band yang dapat mengajukan penghapusan."}, status=403)
         # return Response({"error": f"Hanya admin band yang dapat mengajukan penghapusan. band.created_by_id={band.created_by_id}, request.user.id={request.user.id}"}, status=403)
 
     # Set status delete_request
@@ -153,3 +154,35 @@ def request_band_delete(request, band_id):
     
     return Response({"message": "Request penghapusan telah dikirim ke admin."})
     # return Response({"message": f"Request penghapusan telah dikirim ke admin. band.created_by_id={band.created_by_id}, request.user.id={request.user.id}"})
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def force_match(request, band_id):
+    try:
+        band = Band.objects.get(pk=band_id)
+    except Band.DoesNotExist:
+        return Response({"error": "Band not found"}, status=404)
+
+    if band.created_by_id != request.user.id:
+        return Response({"error": "Hanya creator band yang dapat force match."}, status=403)
+
+    instrumen = request.data.get("instrumen")
+
+    # role_mapping = {
+    #     "Vokal": "vokalis",
+    #     "Gitar": "gitaris",
+    #     "Bass": "bassist",
+    #     "Drum": "drummer"
+    # }
+    
+    # # Inisialisasi dictionary untuk menyimpan user di role yang dipilih
+    # band_data = {"created_by": request.user}
+    
+    # if instrumen in role_mapping:
+    #     role_field = role_mapping[instrumen]
+    #     band_data[role_field] = request.user
+
+    run_force_matchmaking(band, instrumen)
+
+
+
