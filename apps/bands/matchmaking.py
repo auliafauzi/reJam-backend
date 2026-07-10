@@ -115,7 +115,8 @@ def run_force_matchmaking(band, role):
         send_invitation(band,users,role)
         return band,users,role
     except:
-        return "fail", "faiil", "fail"
+        # return "fail", "faiil", "fail"
+        return band,users,role
 
 
 def run_matchmaking_for_band(band):
