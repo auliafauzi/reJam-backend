@@ -85,14 +85,19 @@ def band_list(request):
 
         # --- TAMBAHKAN LOGIKA INI ---
         # Buat conversation otomatis untuk pemilik band agar mereka punya akses chat/interface
-        from .models import Conversation # Pastikan import ini ada
+        try:
+            from .models import Conversation # Pastikan import ini ada
         
-        Conversation.objects.create(
-            band=band,
-            user=request.user,
-            invited_role=role_dipilih, # Menggunakan role yang dipilih saat create
-            status="ready"             # Status 'ready' agar dianggap sudah aktif/siap
-        )
+            Conversation.objects.create(
+                band=band,
+                user=request.user,
+                invited_role=role_dipilih, # Menggunakan role yang dipilih saat create
+                status="ready"             # Status 'ready' agar dianggap sudah aktif/siap
+            )
+        except Exception as e:
+            # Log error ke console server agar Anda bisa melihat penyebabnya
+            print(f"DEBUG ERROR: Gagal membuat conversation otomatis: {e}")
+            # Kita tidak perlu mengembalikan error ke frontend di sini jika band sudah berhasil dibuat
         # ----------------------------
 
         return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
