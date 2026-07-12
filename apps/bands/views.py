@@ -54,48 +54,48 @@ def band_list(request):
         bands = Band.objects.filter(id__in=band_ids).prefetch_related("conversations")
         return Response(BandSerializer(bands, many=True, context={"request": request}).data)
 
-    # if request.method == "POST":
-    #     # 1. Validasi Keamanan: Pastikan user hanya punya 1 band
-    #     if Band.objects.filter(created_by=request.user).exists():
-    #         return Response(
-    #             {"detail": "Satu user hanya dapat membuat 1 band, hapus band anda sebelumnya jika kamu ingin membuat band baru."},
-    #             status=status.HTTP_400_BAD_REQUEST
-    #             )
-    #     serializer = BandWriteSerializer(data=request.data)
-    #     serializer.is_valid(raise_exception=True)
+    if request.method == "POST":
+        # 1. Validasi Keamanan: Pastikan user hanya punya 1 band
+        if Band.objects.filter(created_by=request.user).exists():
+            return Response(
+                {"detail": "Satu user hanya dapat membuat 1 band, hapus band anda sebelumnya jika kamu ingin membuat band baru."},
+                status=status.HTTP_400_BAD_REQUEST
+                )
+        serializer = BandWriteSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
 
-    #     instrumen = request.data.get("instrumen")
-    #     role_mapping = {
-    #         "Vokal": "vokalis",
-    #         "Gitar": "gitaris",
-    #         "Bass": "bassist",
-    #         "Drum": "drummer"
-    #     }
+        instrumen = request.data.get("instrumen")
+        role_mapping = {
+            "Vokal": "vokalis",
+            "Gitar": "gitaris",
+            "Bass": "bassist",
+            "Drum": "drummer"
+        }
         
-    #     band_data = {"created_by": request.user}
-    #     role_dipilih = "Failed Role"
+        band_data = {"created_by": request.user}
+        role_dipilih = "Failed Role"
         
-    #     if instrumen in role_mapping:
-    #         role_field = role_mapping[instrumen]
-    #         band_data[role_field] = request.user
-    #         role_dipilih = role_field # Menyimpan role yang dipilih untuk conversation
+        if instrumen in role_mapping:
+            role_field = role_mapping[instrumen]
+            band_data[role_field] = request.user
+            role_dipilih = role_field # Menyimpan role yang dipilih untuk conversation
         
-    #     # Simpan band
-    #     band = serializer.save(**band_data)
+        # Simpan band
+        band = serializer.save(**band_data)
 
-    #     # --- TAMBAHKAN LOGIKA INI ---
-    #     # Buat conversation otomatis untuk pemilik band agar mereka punya akses chat/interface
-    #     from .models import Conversation # Pastikan import ini ada
+        # --- TAMBAHKAN LOGIKA INI ---
+        # Buat conversation otomatis untuk pemilik band agar mereka punya akses chat/interface
+        from .models import Conversation # Pastikan import ini ada
         
-    #     Conversation.objects.create(
-    #         band=band,
-    #         user=request.user,
-    #         invited_role=role_dipilih, # Menggunakan role yang dipilih saat create
-    #         status="ready"             # Status 'ready' agar dianggap sudah aktif/siap
-    #     )
-    #     # ----------------------------
+        Conversation.objects.create(
+            band=band,
+            user=request.user,
+            invited_role=role_dipilih, # Menggunakan role yang dipilih saat create
+            status="ready"             # Status 'ready' agar dianggap sudah aktif/siap
+        )
+        # ----------------------------
 
-    #     return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
+        return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
 
 @api_view(["GET", "PATCH", "DELETE"])
 @permission_classes([IsAuthenticated])
