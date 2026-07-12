@@ -86,7 +86,7 @@ def band_list(request):
         # --- TAMBAHKAN LOGIKA INI ---
         # Buat conversation otomatis untuk pemilik band agar mereka punya akses chat/interface
         try:
-            from .models import Conversation # Pastikan import ini ada
+            # from .models import Conversation # Pastikan import ini ada
         
             Conversation.objects.create(
                 band=band,
