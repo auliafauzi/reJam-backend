@@ -73,12 +73,12 @@ def band_list(request):
         }
         
         band_data = {"created_by": request.user}
-        role_dipilih = "vokalis"
+        role_dipilih = ""
         
-        # if instrumen in role_mapping:
-        #     role_field = role_mapping[instrumen]
-        #     band_data[role_field] = request.user
-        #     role_dipilih = role_field # Menyimpan role yang dipilih untuk conversation
+        if instrumen in role_mapping:
+            role_field = role_mapping[instrumen]
+            band_data[role_field] = request.user
+            role_dipilih = role_field # Menyimpan role yang dipilih untuk conversation
         
         # Simpan band
         band = serializer.save(**band_data)
@@ -92,7 +92,7 @@ def band_list(request):
                 band=band,
                 user=request.user,
                 invited_role=role_dipilih, # Menggunakan role yang dipilih saat create
-                status="pending"             # Status 'ready' agar dianggap sudah aktif/siap
+                status="ready"             # Status 'ready' agar dianggap sudah aktif/siap
             )
         except Exception as e:
             # Log error ke console server agar Anda bisa melihat penyebabnya
