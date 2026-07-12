@@ -11,6 +11,34 @@ from .matchmaking import run_force_matchmaking
 
 # ── Bands ─────────────────────────────────────────────────────────────────────
 
+# @api_view(["GET", "POST"])
+# @permission_classes([IsAuthenticated])
+# def band_list(request):
+#     if request.method == "GET":
+#         if request.user.is_superuser:
+#             # Superadmin sees all bands with all conversations
+#             from .serializers import AdminBandSerializer
+#             bands = Band.objects.all().prefetch_related("conversations__messages")
+#             return Response(AdminBandSerializer(bands, many=True).data)
+
+#         # Regular user sees their own inbox
+#         band_ids = Conversation.objects.filter(user=request.user).values_list("band_id", flat=True)
+#         bands = Band.objects.filter(id__in=band_ids).prefetch_related("conversations")
+#         return Response(BandSerializer(bands, many=True, context={"request": request}).data)
+
+#     if request.method == "POST":
+#         # 1. Validasi Keamanan: Pastikan user hanya punya 1 band
+#         if Band.objects.filter(created_by=request.user).exists():
+#             return Response(
+#                 {"detail": "Satu user hanya dapat membuat 1 band, hapus band anda sebelumnya jika kamu ingin membuat band baru."},
+#                 status=status.HTTP_400_BAD_REQUEST
+#                 )
+#         serializer = BandWriteSerializer(data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         band = serializer.save(created_by=request.user)
+#         return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
+
+
 @api_view(["GET", "POST"])
 @permission_classes([IsAuthenticated])
 def band_list(request):
@@ -35,9 +63,39 @@ def band_list(request):
                 )
         serializer = BandWriteSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        band = serializer.save(created_by=request.user)
-        return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
 
+        instrumen = request.data.get("instrumen")
+        role_mapping = {
+            "Vokal": "vokalis",
+            "Gitar": "gitaris",
+            "Bass": "bassist",
+            "Drum": "drummer"
+        }
+        
+        band_data = {"created_by": request.user}
+        role_dipilih = None
+        
+        if instrumen in role_mapping:
+            role_field = role_mapping[instrumen]
+            band_data[role_field] = request.user
+            role_dipilih = role_field # Menyimpan role yang dipilih untuk conversation
+        
+        # Simpan band
+        band = serializer.save(**band_data)
+
+        # --- TAMBAHKAN LOGIKA INI ---
+        # Buat conversation otomatis untuk pemilik band agar mereka punya akses chat/interface
+        from .models import Conversation # Pastikan import ini ada
+        
+        Conversation.objects.create(
+            band=band,
+            user=request.user,
+            invited_role=role_dipilih, # Menggunakan role yang dipilih saat create
+            status="ready"             # Status 'ready' agar dianggap sudah aktif/siap
+        )
+        # ----------------------------
+
+        return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
 
 @api_view(["GET", "PATCH", "DELETE"])
 @permission_classes([IsAuthenticated])
