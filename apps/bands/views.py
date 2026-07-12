@@ -75,29 +75,29 @@ def band_list(request):
         band_data = {"created_by": request.user}
         role_dipilih = "Failed Role"
         
-        if instrumen in role_mapping:
-            role_field = role_mapping[instrumen]
-            band_data[role_field] = request.user
-            role_dipilih = role_field # Menyimpan role yang dipilih untuk conversation
+        # if instrumen in role_mapping:
+        #     role_field = role_mapping[instrumen]
+        #     band_data[role_field] = request.user
+        #     role_dipilih = role_field # Menyimpan role yang dipilih untuk conversation
         
         # Simpan band
         band = serializer.save(**band_data)
 
         # --- TAMBAHKAN LOGIKA INI ---
         # Buat conversation otomatis untuk pemilik band agar mereka punya akses chat/interface
-        # try:
-        #     from .models import Conversation # Pastikan import ini ada
+        try:
+            from .models import Conversation # Pastikan import ini ada
         
-        #     Conversation.objects.create(
-        #         band=band,
-        #         user=request.user,
-        #         invited_role=role_dipilih, # Menggunakan role yang dipilih saat create
-        #         status="ready"             # Status 'ready' agar dianggap sudah aktif/siap
-        #     )
-        # except Exception as e:
-        #     # Log error ke console server agar Anda bisa melihat penyebabnya
-        #     print(f"DEBUG ERROR: Gagal membuat conversation otomatis: {e}")
-        #     # Kita tidak perlu mengembalikan error ke frontend di sini jika band sudah berhasil dibuat
+            Conversation.objects.create(
+                band=band,
+                user=request.user,
+                invited_role=role_dipilih, # Menggunakan role yang dipilih saat create
+                status="ready"             # Status 'ready' agar dianggap sudah aktif/siap
+            )
+        except Exception as e:
+            # Log error ke console server agar Anda bisa melihat penyebabnya
+            print(f"DEBUG ERROR: Gagal membuat conversation otomatis: {e}")
+            # Kita tidak perlu mengembalikan error ke frontend di sini jika band sudah berhasil dibuat
         # ----------------------------
 
         return Response(BandSerializer(band, context={"request": request}).data, status=status.HTTP_201_CREATED)
