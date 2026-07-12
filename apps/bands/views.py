@@ -73,7 +73,7 @@ def band_list(request):
         }
         
         band_data = {"created_by": request.user}
-        role_dipilih = None
+        role_dipilih = "Failed Role"
         
         if instrumen in role_mapping:
             role_field = role_mapping[instrumen]
