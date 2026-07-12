@@ -92,7 +92,7 @@ def band_list(request):
                 band=band,
                 user=request.user,
                 invited_role=role_dipilih, # Menggunakan role yang dipilih saat create
-                status="ready"             # Status 'ready' agar dianggap sudah aktif/siap
+                status="pending"             # Status 'ready' agar dianggap sudah aktif/siap
             )
         except Exception as e:
             # Log error ke console server agar Anda bisa melihat penyebabnya
