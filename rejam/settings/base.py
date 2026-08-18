@@ -21,7 +21,7 @@ INSTALLED_APPS = [
     "corsheaders",
     # Local apps
     "apps.users",
-    "apps.bands",
+    "apps.jam_sessions",
     "apps.messaging",
     "apps.wilayah",
     "apps.popups",

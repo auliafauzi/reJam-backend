@@ -7,9 +7,9 @@
 
 ## Project Overview
 
-**Re:Jam** (formerly BandJam) is a mobile-first platform for non-professional musicians to randomly meet up and jam together. The platform automatically matches musicians to bands based on location, genre, instrument, rehearsal preference, and skill level.
+**Re:Jam** (formerly BandJam) is a mobile-first platform for non-professional musicians to randomly meet up and jam together. The platform automatically matches musicians to jam sessions based on location, genre, instrument, rehearsal preference, and skill level.
 
-**Key concept**: Bands are created and managed by a superadmin (the founder). The system automatically invites matched users via a matchmaking engine. Users receive invitations, chat with the "band manager" (superadmin posing as the band), and decide whether to join.
+**Key concept**: Jam sessions are created and managed by a superadmin (the founder). The system automatically invites matched users via a matchmaking engine. Users receive invitations, chat with the "session manager" (superadmin posing as the jam session), and decide whether to join.
 
 ---
 
@@ -26,7 +26,7 @@
 
 ### Frontend
 - **Vue 3** (`<script setup>`) + **Vite**
-- **Pinia** (auth store, bands store)
+- **Pinia** (auth store, jam sessions store)
 - **Vue Router 4** (auth + onboarding guards)
 - **Axios** with Token auth interceptor
 - **Capacitor** for Android APK (`appId: com.rejam.app`)
@@ -48,7 +48,7 @@
 Django backend (deployed to GCP):
   apps/
     users/                  ← User model, auth, onboarding
-    bands/                  ← Band, Conversation, MessageTemplate, Genre, Instrument models
+    jam_sessions/           ← JamSession, Conversation, MessageTemplate, Genre, Instrument models
     messaging/              ← Message, SupportConversation, SupportMessage models
   docker-compose.yml        ← Volume mount: .:/app (for local dev)
 
@@ -57,13 +57,13 @@ Vue frontend:
     api/
       http.js               ← Axios instance + ngrok header + token interceptor
       auth.js               ← Auth API calls
-      bands.js              ← Bands API calls
+      jamSessions.js        ← JamSession API calls
       messaging.js          ← Messaging API calls + updateStatus
       options.js            ← Genre + Instrument API calls
       support.js            ← Support conversation API calls
     stores/
       auth.js               ← Pinia auth store (token, user, onboarding steps, quiz1 in localStorage)
-      bands.js              ← Pinia bands store (band list, conversations, messages)
+      jamSessions.js        ← Pinia jam sessions store (jam session list, conversations, messages)
     router/index.js         ← Routes + auth/onboarding guards
     components/
       BottomNav.vue         ← Shared bottom navigation (Chats, Jam, Support, Profile)
@@ -71,8 +71,8 @@ Vue frontend:
       MatchmakingRadar.vue  ← Radar animation (6s, emits 'done')
     views/
       LoginView.vue
-      BandsView.vue         ← "Jam" tab — expandable band cards with member list, songlist, status
-      ChatsView.vue         ← Superadmin: band-grouped tree + Support section; User: conversations + Support section
+      JamSessionsView.vue   ← "Jam" tab — expandable jam session cards with member list, songlist, status
+      ChatsView.vue         ← Superadmin: jam session-grouped tree + Support section; User: conversations + Support section
       ChatDetailView.vue    ← Chat with 3 action buttons (accept/negotiate/decline)
       ProfileView.vue       ← View-only: nama, email, phone; editable: nama_panggung
       SupportView.vue       ← "Support Us" tab — two sections: Support Us + Ask for Support
@@ -118,7 +118,7 @@ Vue frontend:
 - `rehearsal_preference` (ArrayField) — choices: `weekdays_after_office`, `weekend_morning`, `weekend_evening`
 - `onboarding_complete` (Boolean)
 - `subscription` (free/pro), `payment`, `discount`
-- `is_superuser` — used to detect Band Manager role
+- `is_superuser` — used to detect Session Manager role
 
 ### Level Matrix (quiz1 × quiz2)
 | quiz1 | quiz2 | level |
@@ -133,13 +133,13 @@ Vue frontend:
 | b | c | beginner |
 | c | c | beginner |
 
-### Band Model — Key Fields
+### JamSession Model — Key Fields
 - `nama`, `genre` (ArrayField), `kota`, `kecamatan`, `level`
 - `vokalis`, `gitaris`, `bassist`, `drummer` (FK to User, nullable = vacant)
 - `rehersal_place`, `rehersal_datetime`
 - `rehearsal_preference` (ArrayField)
 - `songlist` (ArrayField) — editable in Django Admin via newline-separated textarea
-- `admin` (FK to User — the band manager)
+- `admin` (FK to User — the session manager)
 
 ### Conversation Status Flow
 | Status | Set by | Meaning | Badge color |
@@ -151,26 +151,26 @@ Vue frontend:
 | `waiting_payment` | Superadmin | Awaiting payment | 🔴 Red |
 | `ready` | Superadmin | Ready to jam | 🟢 Green |
 
-### Jam Tab (BandsView)
+### Jam Tab (JamSessionsView)
 - Expandable cards — all collapsed by default
-- Collapsed: band name, genre, location, studio
+- Collapsed: jam session name, genre, location, studio
 - Expanded: status badge, rehearsal datetime, member list, Chat button, songlist
 - Member list colored dots: Vokalis=red, Gitaris=yellow, Bassist=blue, Drummer=green
 - User shown in their role slot when status is `accepted`/`negotiating`/`waiting_payment`/`ready`
 - `[empty seat]` shown for unfilled roles
 
-### Matchmaking Logic (`apps/bands/matchmaking.py`)
+### Matchmaking Logic (`apps/jam_sessions/matchmaking.py`)
 Triggered by Django signals (`post_save`) on:
-- `Band` (created) → find matching users
-- `User` (onboarding_complete flips True) → find matching bands
+- `JamSession` (created) → find matching users
+- `User` (onboarding_complete flips True) → find matching jam sessions
 
 Match criteria (ALL must be true):
-1. `set(band.genre) ∩ set(user.genre)` — at least one genre overlap
-2. `band.kota` in `[user.kota, user.kota2]` — location match
-3. `set(band.rehearsal_preference) ∩ set(user.rehearsal_preference)` — at least one time overlap (skipped if either is empty)
-4. Band has at least one vacant role that maps to user's instrument
+1. `set(jam_session.genre) ∩ set(user.genre)` — at least one genre overlap
+2. `jam_session.kota` in `[user.kota, user.kota2]` — location match
+3. `set(jam_session.rehearsal_preference) ∩ set(user.rehearsal_preference)` — at least one time overlap (skipped if either is empty)
+4. JamSession has at least one vacant role that maps to user's instrument
 
-On match: creates `Conversation` + sends `MessageTemplate` messages (scenario=`invitation`, ordered by `order`, with placeholders `{nama_panggung}`, `{nama_band}`, `{role}`, `{kota}`, `{genre}`)
+On match: creates `Conversation` + sends `MessageTemplate` messages (scenario=`invitation`, ordered by `order`, with placeholders `{nama_panggung}`, `{nama_jam_session}`, `{role}`, `{kota}`, `{genre}`)
 
 Message sender: always the superuser (`User.objects.filter(is_superuser=True).first()`)
 
@@ -191,9 +191,9 @@ Message sender: always the superuser (`User.objects.filter(is_superuser=True).fi
 - `bandjam_matchmaking_shown` cleared on login + logout
 
 ### Genre/Instrument — Dynamic from DB
-- `Genre` and `Instrument` models in `apps/bands/`
+- `Genre` and `Instrument` models in `apps/jam_sessions/`
 - Managed via Django Admin
-- Fetched at `GET /api/bands/genres/` and `GET /api/bands/instruments/`
+- Fetched at `GET /api/jam-sessions/genres/` and `GET /api/jam-sessions/instruments/`
 - Used in `InstrumentsView.vue` onboarding step
 
 ### Android APK
@@ -221,12 +221,12 @@ Message sender: always the superuser (`User.objects.filter(is_superuser=True).fi
 | POST | `onboarding/step5b/` | Rehearsal preference |
 | POST | `onboarding/step6/` | Stage name → sets onboarding_complete=True |
 
-### Bands (`/api/bands/`)
+### Jam Sessions (`/api/jam-sessions/`)
 | Method | URL | Description |
 |--------|-----|-------------|
-| GET | `/` | Superadmin: all bands; User: their invited bands |
-| POST | `/` | Create band (superadmin) |
-| GET | `/:id/conversation/` | Get conversation (user: by bandId; admin: +?conv_id=) |
+| GET | `/` | Superadmin: all jam sessions; User: their invited jam sessions |
+| POST | `/` | Create jam session (superadmin) |
+| GET | `/:id/conversation/` | Get conversation (user: by jamSessionId; admin: +?conv_id=) |
 | GET | `genres/` | List active genres |
 | GET | `instruments/` | List active instruments |
 
@@ -265,10 +265,10 @@ Message sender: always the superuser (`User.objects.filter(is_superuser=True).fi
 6. ~~**Jam tab (rename from Band tab)**~~ ✅ Done
 7. ~~**Support Us tab**~~ ✅ Done
 8. ~~**Change user level by quiz and level matrix**~~ ✅ Done
-9. **Exclude superuser and is_staff from matchmaking** — they are managers, not band personnel
+9. **Exclude superuser and is_staff from matchmaking** — they are managers, not jam session personnel
 10. ~~**Matchmaking search animation**~~ ✅ Done
-11. **Auto-create band if no match found** — random name, same kota + genre_utama as user
-12. **Generate unique names** — two new tables `band_names_bank` and `user_name_bank` (adjective + noun columns, ~100 rows each); 🎲 dice button on stage name screen
+11. **Auto-create jam session if no match found** — random name, same kota + genre_utama as user
+12. **Generate unique names** — two new tables `jam_session_names_bank` and `user_name_bank` (adjective + noun columns, ~100 rows each); 🎲 dice button on stage name screen
 13. **Confirmation modal for profile changes**
 14. **Inline style cleanup** — replace scattered `style="..."` attributes with named CSS classes
 15. ~~**Rebrand to Re:Jam**~~ ✅ Done

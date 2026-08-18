@@ -1,9 +1,9 @@
 from rest_framework import serializers
-from .models import Band, Conversation
+from .models import JamSession, Conversation
 from apps.users.serializers import UserBriefSerializer
 
 
-class BandSerializer(serializers.ModelSerializer):
+class JamSessionSerializer(serializers.ModelSerializer):
     vokalis_detail    = UserBriefSerializer(source="vokalis", read_only=True)
     gitaris_detail    = UserBriefSerializer(source="gitaris", read_only=True)
     bassist_detail    = UserBriefSerializer(source="bassist", read_only=True)
@@ -21,7 +21,7 @@ class BandSerializer(serializers.ModelSerializer):
     invited_role      = serializers.SerializerMethodField()
 
     class Meta:
-        model = Band
+        model = JamSession
         fields = [
             "id", "nama", "genre", "kota", "kecamatan", "level",
             "vokalis", "vokalis_detail", "vokalis_nama",
@@ -44,7 +44,7 @@ class BandSerializer(serializers.ModelSerializer):
         try:
             conv = obj.conversations.get(user=request.user)
             if not conv.has_replied:
-                return conv.messages.filter(from_band=True).count()
+                return conv.messages.filter(from_session_manager=True).count()
         except Exception:
             pass
         return 0
@@ -86,9 +86,9 @@ class BandSerializer(serializers.ModelSerializer):
             return None
 
 
-class BandWriteSerializer(serializers.ModelSerializer):
+class JamSessionWriteSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Band
+        model = JamSession
         fields = [
             "nama", "genre", "kota", "kecamatan", "level",
             "vokalis", "gitaris", "bassist", "drummer",
@@ -98,14 +98,14 @@ class BandWriteSerializer(serializers.ModelSerializer):
 
 class ConversationSerializer(serializers.ModelSerializer):
     from apps.messaging.serializers import MessageSerializer
-    band_nama         = serializers.CharField(source="band.nama", read_only=True)
+    jam_session_nama  = serializers.CharField(source="jam_session.nama", read_only=True)
     user_nama         = serializers.CharField(source="user.nama_panggung", read_only=True)
     messages          = MessageSerializer(many=True, read_only=True)
 
     class Meta:
         model = Conversation
         fields = [
-            "id", "band", "band_nama", "user", "user_nama",
+            "id", "jam_session", "jam_session_nama", "user", "user_nama",
             "has_replied", "invited_role","status", "messages", "created_at",
         ]
         read_only_fields = ["id", "created_at"]
@@ -125,14 +125,14 @@ class AdminConversationSerializer(serializers.ModelSerializer):
         ]
 
     def get_unread_count(self, obj):
-        return obj.messages.filter(from_band=False).count()
+        return obj.messages.filter(from_session_manager=False).count()
 
 
-class AdminBandSerializer(serializers.ModelSerializer):
+class AdminJamSessionSerializer(serializers.ModelSerializer):
     conversations = AdminConversationSerializer(many=True, read_only=True)
 
     class Meta:
-        model = Band
+        model = JamSession
         fields = [
             "id", "nama", "genre", "kota", "kecamatan",
             "level", "rehersal_place", "rehersal_datetime",

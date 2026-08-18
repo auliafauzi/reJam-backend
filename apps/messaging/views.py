@@ -3,7 +3,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from apps.bands.models import Conversation
+from apps.jam_sessions.models import Conversation
 from .models import Message, SupportConversation, SupportMessage
 from .serializers import MessageSerializer, SupportConversationSerializer
 
@@ -16,8 +16,8 @@ def message_list(request, conversation_id):
     except Conversation.DoesNotExist:
         return Response({"error": "Conversation not found"}, status=404)
 
-    # Only the band admin, superuser, and the invited user may access this conversation
-    if request.user != conv.user and request.user != conv.band.admin and not request.user.is_superuser:
+    # Only the jam session admin, superuser, and the invited user may access this conversation
+    if request.user != conv.user and request.user != conv.jam_session.admin and not request.user.is_superuser:
         return Response({"error": "Forbidden"}, status=403)
 
     if request.method == "GET":
@@ -29,17 +29,17 @@ def message_list(request, conversation_id):
     if not text:
         return Response({"error": "text is required"}, status=400)
 
-    from_band = request.user == conv.band.admin or request.user.is_superuser
+    from_session_manager = request.user == conv.jam_session.admin or request.user.is_superuser
 
     # Mark replied if it's the invited user's first message
-    if not from_band and not conv.has_replied:
+    if not from_session_manager and not conv.has_replied:
         conv.has_replied = True
         conv.save(update_fields=["has_replied"])
 
     msg = Message.objects.create(
         conversation=conv,
         sender=request.user,
-        from_band=from_band,
+        from_session_manager=from_session_manager,
         text=text,
     )
     return Response(MessageSerializer(msg).data, status=status.HTTP_201_CREATED)
@@ -79,7 +79,7 @@ def update_conversation_status(request, conversation_id):
     conv.status = status_value
     conv.save(update_fields=["status"])
 
-    from apps.bands.serializers import ConversationSerializer
+    from apps.jam_sessions.serializers import ConversationSerializer
     return Response(ConversationSerializer(conv).data)
 
 

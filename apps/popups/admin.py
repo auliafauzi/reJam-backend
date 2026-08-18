@@ -35,9 +35,9 @@ class PopupAdmin(admin.ModelAdmin):
             "description": (
                 "Leave as {} to show to everyone. Example: "
                 '{"all": [{"field": "onboarding_complete", "op": "eq", "value": true}, '
-                '{"field": "band_count", "op": "eq", "value": 0}]}. '
+                '{"field": "jam_session_count", "op": "eq", "value": 0}]}. '
                 "Allowed fields: onboarding_complete, kota, kecamatan, genre_utama, "
-                "alatmusik_utama, is_staff, is_superuser, band_count, days_since_signup. "
+                "alatmusik_utama, is_staff, is_superuser, jam_session_count, days_since_signup. "
                 "Allowed ops: eq, neq, gt, gte, lt, lte, in, contains."
             ),
         }),

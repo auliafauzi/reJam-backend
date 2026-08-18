@@ -21,7 +21,7 @@ class Popup(models.Model):
     cta_action = models.CharField(
         max_length=200,
         blank=True,
-        help_text="Deep link or route the app should navigate to, e.g. /bands",
+        help_text="Deep link or route the app should navigate to, e.g. /jam-sessions",
     )
 
     popup_type = models.CharField(
@@ -45,7 +45,7 @@ class Popup(models.Model):
     #   "all": [
     #     {"field": "onboarding_complete", "op": "eq", "value": true},
     #     {"any": [
-    #       {"field": "band_count", "op": "eq", "value": 0},
+    #       {"field": "jam_session_count", "op": "eq", "value": 0},
     #       {"field": "days_since_signup", "op": "lt", "value": 3}
     #     ]}
     #   ]

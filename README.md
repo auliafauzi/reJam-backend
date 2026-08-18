@@ -28,7 +28,7 @@ rejam-django/
 │   └── wsgi.py
 ├── apps/
 │   ├── users/               # Custom User model + auth
-│   ├── bands/               # Band, Membership, Song
+│   ├── jam_sessions/        # JamSession, Conversation, MessageTemplate, Genre, Instrument
 │   ├── messaging/           # Message model
 │   └── wilayah/             # Provinsi, Kota, Kecamatan (region data)
 ├── requirements.txt
@@ -61,7 +61,7 @@ pip install -r requirements.txt
 cp .env.example .env           # Fill in your DB credentials
 
 python manage.py migrate
-python manage.py seed          # Seeds David + 3 bands + messages
+python manage.py seed          # Seeds David + 3 jam sessions + messages
 python manage.py runserver
 ```
 
@@ -76,10 +76,10 @@ python manage.py createsuperuser
 ```
 
 From the admin panel you can:
-- **Manage bands** — create, edit, delete bands and their songlists
+- **Manage jam sessions** — create, edit, delete jam sessions and their songlists
 - **Manage users** — view all users, reset passwords
 - **Manage memberships** — change roles (Invited / Member / Admin / Declined)
-- **View messages** — read all chat history per band
+- **View messages** — read all chat history per jam session
 
 ---
 
@@ -129,27 +129,27 @@ Authorization: Token <your-token>
 | GET    | /api/auth/me/      | —                             | Get my profile  |
 | PATCH  | /api/auth/me/      | username, avatar_color        | Update profile  |
 
-### Bands
+### Jam Sessions
 
 | Method | Path                              | Description                     |
 |--------|-----------------------------------|---------------------------------|
-| GET    | /api/bands/                       | List all bands (+ unread count) |
-| POST   | /api/bands/                       | Create a band                   |
-| GET    | /api/bands/:id/                   | Get band details                |
-| PATCH  | /api/bands/:id/                   | Update band                     |
-| DELETE | /api/bands/:id/                   | Delete band                     |
-| POST   | /api/bands/:id/invite/            | Invite a user                   |
-| PATCH  | /api/bands/:id/membership/        | Update my membership            |
-| POST   | /api/bands/:id/songs/             | Add a song                      |
-| DELETE | /api/bands/:id/songs/:song_id/    | Remove a song                   |
+| GET    | /api/jam-sessions/                | List all jam sessions (+ unread count) |
+| POST   | /api/jam-sessions/                | Create a jam session            |
+| GET    | /api/jam-sessions/:id/            | Get jam session details         |
+| PATCH  | /api/jam-sessions/:id/            | Update jam session              |
+| DELETE | /api/jam-sessions/:id/            | Delete jam session              |
+| POST   | /api/jam-sessions/:id/invite/     | Invite a user                   |
+| PATCH  | /api/jam-sessions/:id/membership/  | Update my membership            |
+| POST   | /api/jam-sessions/:id/songs/      | Add a song                       |
+| DELETE | /api/jam-sessions/:id/songs/:song_id/ | Remove a song                |
 
 ### Messages
 
 | Method | Path                              | Description                |
 |--------|-----------------------------------|----------------------------|
-| GET    | /api/messages/:band_id/           | Get messages for a band    |
-| POST   | /api/messages/:band_id/           | Send a message             |
-| DELETE | /api/messages/:band_id/:msg_id/   | Delete a message           |
+| GET    | /api/messages/:jam_session_id/     | Get messages for a jam session |
+| POST   | /api/messages/:jam_session_id/     | Send a message              |
+| DELETE | /api/messages/:jam_session_id/:msg_id/ | Delete a message         |
 
 ---
 

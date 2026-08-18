@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Re:Jam — Temukan Band-mu</title>
+  <title>Re:Jam — Temukan Jam Session-mu</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
   <style>
     :root {
@@ -198,16 +198,16 @@
     .mock-nav-item i { font-size: 17px; }
     .mock-nav-item span { font-size: 8.5px; }
 
-    /* ── Band card mockup (expanded) ── */
-    .mock-band-card {
+    /* ── Jam Session card mockup (expanded) ── */
+    .mock-jam-card {
       background: var(--bg-card);
       border: 0.5px solid var(--border);
       border-radius: 14px;
       padding: 14px;
     }
-    .mock-band-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .mock-band-name { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-    .mock-band-loc { font-size: 11px; color: var(--text-dim); display: flex; align-items: center; gap: 4px; }
+    .mock-jam-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .mock-jam-name { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .mock-jam-loc { font-size: 11px; color: var(--text-dim); display: flex; align-items: center; gap: 4px; }
     .mock-level-badge {
       font-size: 9.5px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
       color: var(--red); background: var(--red-dim); border: 1px solid var(--red-border);
@@ -353,7 +353,7 @@
     <div class="hero-text">
       <span class="hero-tag">Sedang Dalam Tahap Testing</span>
       <h1>Temukan teman bermain musik.<br>Mulai <span>jamming</span> hari ini.</h1>
-      <p>Re:Jam mempertemukan kalian para penghobby musik dan musisi amatir dan mengumpulkan dalam format band berdasarkan instrumen, genre, dan lokasi — supaya kamu nggak perlu kesulitan lagi cari partner bermusik.</p>
+      <p>Re:Jam mempertemukan kalian para penghobby musik dan musisi amatir dan mengumpulkan dalam format jam session berdasarkan instrumen, genre, dan lokasi — supaya kamu nggak perlu kesulitan lagi cari partner bermusik.</p>
       <div class="btn-row">
         <a href="https://api.rejam.click/static/tester-join.html" class="btn-primary"><i class="ti ti-rocket"></i> Jadi Tester Awal</a>
         <a href="#fitur" class="btn-ghost"><i class="ti ti-arrow-down"></i> Lihat Fitur</a>
@@ -367,7 +367,7 @@
         <div class="mock-screen active" data-screen="chats">
           <div class="mock-header">
             <h3>Chats</h3>
-            <p>Percakapan dengan band-band yang mengundangmu.</p>
+            <p>Percakapan dengan jam session yang mengundangmu.</p>
           </div>
           <div class="mock-body">
             <div class="mock-card">
@@ -402,18 +402,18 @@
           </div>
         </div>
 
-        <!-- Jam (band) screen — expanded band card -->
-        <div class="mock-screen" data-screen="band">
+        <!-- Jam (jam session) screen — expanded jam card -->
+        <div class="mock-screen" data-screen="jam">
           <div class="mock-header">
             <h3>Jam</h3>
-            <p>Band yang sedang kamu ikuti.</p>
+            <p>Jam session yang sedang kamu ikuti.</p>
           </div>
           <div class="mock-body">
-            <div class="mock-band-card">
-              <div class="mock-band-top">
-                <div>
-                  <div class="mock-band-name">Bantul Bermusik</div>
-                  <div class="mock-band-loc"><i class="ti ti-map-pin"></i> Kota Yogyakarta</div>
+          <div class="mock-jam-card">
+            <div class="mock-jam-top">
+              <div>
+                <div class="mock-jam-name">Bantul Bermusik</div>
+                <div class="mock-jam-loc"><i class="ti ti-map-pin"></i> Kota Yogyakarta</div>
                 </div>
                 <span class="mock-level-badge">Intermediate</span>
               </div>
@@ -477,7 +477,7 @@
           <div class="mock-login-body">
             <div class="mock-logo-mark"><i class="ti ti-guitar-pick"></i></div>
             <div class="mock-brand-name">Re:Jam</div>
-            <div class="mock-brand-desc">Temukan musisi dan band yang cocok denganmu, berdasarkan instrumen, genre, dan lokasi.</div>
+            <div class="mock-brand-desc">Temukan musisi dan jam session yang cocok denganmu, berdasarkan instrumen, genre, dan lokasi.</div>
             <div class="mock-login-form">
               <div class="mock-input">Email atau nomor HP</div>
               <div class="mock-input">Password</div>
@@ -491,7 +491,7 @@
 
       <div class="mockup-tabs">
         <button class="mockup-tab active" data-target="chats"><i class="ti ti-message-circle"></i> Chat</button>
-        <button class="mockup-tab" data-target="band"><i class="ti ti-music"></i> Jam</button>
+        <button class="mockup-tab" data-target="jam"><i class="ti ti-music"></i> Jam</button>
         <button class="mockup-tab" data-target="login"><i class="ti ti-login"></i> Login</button>
       </div>
     </div>
@@ -501,7 +501,7 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Fitur</span>
-        <h2>Semua yang kamu butuh untuk mulai ngeband</h2>
+        <h2>Semua yang kamu butuh untuk mulai nge-jam</h2>
         <p>Dirancang untuk kalian para musisi dan penghobby musik amatir yang cari partner jamming.</p>
       </div>
 
@@ -519,12 +519,12 @@
         <div class="feature-card">
           <div class="feature-icon"><i class="ti ti-map-pin"></i></div>
           <h3>Berbasis Lokasi</h3>
-          <p>Cari band atau personel di kota dan kecamatan yang sama, biar latihan bareng jadi gampang.</p>
+          <p>Cari jam session atau personel di kota dan kecamatan yang sama, biar latihan bareng jadi gampang.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><i class="ti ti-calendar-event"></i></div>
           <h3>Jadwal Latihan</h3>
-          <p>Atur preferensi waktu nge-jam supaya band bisa nemuin jadwal yang cocok buat semua orang.</p>
+          <p>Atur preferensi waktu nge-jam supaya jam session bisa nemuin jadwal yang cocok buat semua orang.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><i class="ti ti-trophy"></i></div>
@@ -533,8 +533,8 @@
         </div>
         <div class="feature-card">
           <div class="feature-icon"><i class="ti ti-list-details"></i></div>
-          <h3>Kelola Band</h3>
-          <p>Atur formasi, songlist, dan detail band kamu semua dari satu tempat.</p>
+          <h3>Kelola Jam Session</h3>
+          <p>Atur formasi, songlist, dan detail jam session kamu semua dari satu tempat.</p>
         </div>
       </div>
     </div>

@@ -4,10 +4,10 @@ from .models import Message, SupportConversation, SupportMessage
 
 @admin.register(Message)
 class MessageAdmin(admin.ModelAdmin):
-    list_display  = ["conversation", "sender", "from_band", "short_text", "created_at"]
-    list_filter   = ["from_band"]
-    search_fields = ["text", "sender__username", "conversation__band__nama"]
-    readonly_fields = ["conversation", "sender", "from_band", "created_at"]
+    list_display  = ["conversation", "sender", "from_session_manager", "short_text", "created_at"]
+    list_filter   = ["from_session_manager"]
+    search_fields = ["text", "sender__username", "conversation__jam_session__nama"]
+    readonly_fields = ["conversation", "sender", "from_session_manager", "created_at"]
 
     def short_text(self, obj):
         return obj.text[:60] + ("…" if len(obj.text) > 60 else "")

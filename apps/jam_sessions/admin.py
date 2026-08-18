@@ -1,9 +1,13 @@
 from django.contrib import admin
 from django import forms
-from .models import Band, Conversation, MessageTemplate, Genre, Instrument
+from django.utils.html import format_html
+from django.contrib.auth import get_user_model
+from .models import JamSession, Conversation, MessageTemplate, Genre, Instrument
+
+User = get_user_model()
 
 
-class BandAdminForm(forms.ModelForm):
+class JamSessionAdminForm(forms.ModelForm):
     genre = forms.CharField(
         help_text='Pisahkan dengan koma. Contoh: Akustik, Jazz, Pop',
         widget=forms.TextInput(attrs={'placeholder': 'Akustik, Jazz, Pop'}),
@@ -17,7 +21,7 @@ class BandAdminForm(forms.ModelForm):
     )
 
     class Meta:
-        model = Band
+        model = JamSession
         fields = '__all__'
 
     def clean_genre(self):
@@ -25,11 +29,6 @@ class BandAdminForm(forms.ModelForm):
         if isinstance(raw, list):
             return raw
         return [g.strip() for g in raw.split(',') if g.strip()]
-
-    # def __init__(self, *args, **kwargs):
-    #     super().__init__(*args, **kwargs)
-    #     if self.instance and self.instance.pk:
-    #         self.initial['genre'] = ', '.join(self.instance.genre or [])
 
     def clean_songlist(self):
         raw = self.cleaned_data.get('songlist', '')
@@ -44,9 +43,9 @@ class BandAdminForm(forms.ModelForm):
             self.initial['songlist'] = '\n'.join(self.instance.songlist or [])
 
 
-@admin.register(Band)
-class BandAdmin(admin.ModelAdmin):
-    form = BandAdminForm
+@admin.register(JamSession)
+class JamSessionAdmin(admin.ModelAdmin):
+    form = JamSessionAdminForm
     list_display = ["nama", "delete_request", "genre", "kota", "kecamatan", "level", "admin", "created_at"]
     search_fields = ["nama", "genre", "kota"]
     list_filter = ["level", "delete_request"]
@@ -84,9 +83,9 @@ class BandAdmin(admin.ModelAdmin):
 
 @admin.register(Conversation)
 class ConversationAdmin(admin.ModelAdmin):
-    list_display = ["band", "user", "invited_role", "status", "has_replied", "created_at"]
-    list_filter = ["has_replied", "status", "band"]
-    search_fields = ["band__nama", "user__username", "user__nama_panggung"]
+    list_display = ["jam_session", "user", "invited_role", "status", "has_replied", "created_at"]
+    list_filter = ["has_replied", "status", "jam_session"]
+    search_fields = ["jam_session__nama", "user__username", "user__nama_panggung"]
     readonly_fields = ["created_at", "updated_at"]
 
 
@@ -108,5 +107,3 @@ class InstrumentAdmin(admin.ModelAdmin):
     list_display = ["name", "is_active"]
     list_editable = ["is_active"]
     search_fields = ["name"]
-
-

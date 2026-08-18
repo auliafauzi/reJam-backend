@@ -1,9 +1,9 @@
 from django.apps import AppConfig
 
 
-class BandsConfig(AppConfig):
+class JamSessionsConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "apps.bands"
+    name = "apps.jam_sessions"
 
     def ready(self):
-        import apps.bands.signals  # noqa
+        import apps.jam_sessions.signals  # noqa

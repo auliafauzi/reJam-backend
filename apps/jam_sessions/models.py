@@ -4,7 +4,7 @@ from django.conf import settings
 from django.contrib.postgres.fields import ArrayField
 
 
-class Band(models.Model):
+class JamSession(models.Model):
     class Level(models.TextChoices):
         BEGINNER = "beginner", "Beginner"
         EARLY_INTERMEDIATE = "early_intermediate", "Early Intermediate"
@@ -18,22 +18,22 @@ class Band(models.Model):
     kecamatan = models.CharField(max_length=100, blank=True, default="")
     level = models.CharField(max_length=30, choices=Level.choices, blank=True, default="")
 
-    # Band roles — FK to User, nullable (slot not yet filled)
+    # JamSession roles — FK to User, nullable (slot not yet filled)
     vokalis = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True,
-        on_delete=models.SET_NULL, related_name="band_vokalis"
+        on_delete=models.SET_NULL, related_name="jam_session_vokalis"
     )
     gitaris = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True,
-        on_delete=models.SET_NULL, related_name="band_gitaris"
+        on_delete=models.SET_NULL, related_name="jam_session_gitaris"
     )
     bassist = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True,
-        on_delete=models.SET_NULL, related_name="band_bassist"
+        on_delete=models.SET_NULL, related_name="jam_session_bassist"
     )
     drummer = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True,
-        on_delete=models.SET_NULL, related_name="band_drummer"
+        on_delete=models.SET_NULL, related_name="jam_session_drummer"
     )
 
     # Rehearsal
@@ -44,10 +44,10 @@ class Band(models.Model):
     # Songlist stored as array of strings "Artist - Title"
     songlist = ArrayField(models.CharField(max_length=200), default=list, blank=True)
 
-    # Admin — the user who manages this band
+    # Admin — the user who manages this jam session
     admin = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True,
-        on_delete=models.SET_NULL, related_name="admin_bands"
+        on_delete=models.SET_NULL, related_name="admin_jam_sessions"
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -56,14 +56,14 @@ class Band(models.Model):
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, 
         on_delete=models.CASCADE, 
-        related_name='created_bands',
+        related_name='created_jam_sessions',
         null=True, 
         blank=True
     )
     delete_request = models.BooleanField(default=False)
 
     class Meta:
-        db_table = "bands"
+        db_table = "jam_sessions"
         ordering = ["created_at"]
 
     def __str__(self):
@@ -72,8 +72,8 @@ class Band(models.Model):
 
 class Conversation(models.Model):
     """
-    A 1-on-1 conversation between a band (represented by its admin)
-    and a specific user. Each (band, user) pair has exactly one conversation.
+    A 1-on-1 conversation between a jam session (represented by its admin)
+    and a specific user. Each (jam_session, user) pair has exactly one conversation.
     """
 
     class Status(models.TextChoices):
@@ -85,13 +85,13 @@ class Conversation(models.Model):
         READY = "ready", "Ready to Jam"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    band = models.ForeignKey(Band, on_delete=models.CASCADE, related_name="conversations")
+    jam_session = models.ForeignKey(JamSession, on_delete=models.CASCADE, related_name="conversations")
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="conversations"
     )
     # Has the invited user replied at least once?
     has_replied = models.BooleanField(default=False)
-    # Role the band is inviting this user for
+    # Role the jam session is inviting this user for
     invited_role = models.CharField(max_length=20, blank=True, default="")
     status = models.CharField(
         max_length=15,
@@ -103,10 +103,10 @@ class Conversation(models.Model):
 
     class Meta:
         db_table = "conversations"
-        unique_together = [("band", "user")]
+        unique_together = [("jam_session", "user")]
 
     def __str__(self):
-        return f"{self.band.nama} ↔ {self.user}"
+        return f"{self.jam_session.nama} ↔ {self.user}"
 
 class MessageTemplate(models.Model):
     SCENARIO_CHOICES = [
@@ -115,7 +115,7 @@ class MessageTemplate(models.Model):
 
     scenario = models.CharField(max_length=50, choices=SCENARIO_CHOICES, default='invitation')
     order = models.PositiveIntegerField(default=0)
-    content = models.TextField(help_text="Available placeholders: {nama_panggung}, {nama_band}, {role}, {kota}")
+    content = models.TextField(help_text="Available placeholders: {nama_panggung}, {nama_jam_session}, {role}, {kota}")
 
     class Meta:
         db_table = "message_templates"
@@ -146,4 +146,3 @@ class Instrument(models.Model):
 
     def __str__(self):
         return self.name
-

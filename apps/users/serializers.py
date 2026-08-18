@@ -264,7 +264,7 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class UserBriefSerializer(serializers.ModelSerializer):
-    """Lightweight serializer for embedding inside Band responses."""
+    """Lightweight serializer for embedding inside JamSession responses."""
     class Meta:
         model = User
         fields = ["id", "nama_panggung", "avatar_color", "alatmusik_utama", "level"]

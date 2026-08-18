@@ -11,9 +11,9 @@ class MessageSerializer(serializers.ModelSerializer):
         fields = [
             "id", "conversation_id", "sender_id",
             "sender_nama", "sender_avatar",
-            "from_band", "text", "created_at",
+            "from_session_manager", "text", "created_at",
         ]
-        read_only_fields = ["id", "created_at", "from_band", "sender_id"]
+        read_only_fields = ["id", "created_at", "from_session_manager", "sender_id"]
 
 class SupportMessageSerializer(serializers.ModelSerializer):
     sender_nama = serializers.CharField(source='sender.nama_panggung', read_only=True, default=None)

@@ -11,7 +11,7 @@ that interprets it. Supported shape (nested, arbitrarily deep):
   "any": [ <rule>, <rule>, ... ]   # OR — at least one sub-rule must pass
 }
 {
-  "field": "band_count", "op": "eq", "value": 0   # a leaf condition
+  "field": "jam_session_count", "op": "eq", "value": 0   # a leaf condition
 }
 
 An empty dict ({}) or None always evaluates to True (no targeting).
@@ -31,13 +31,13 @@ class RuleEvaluationError(Exception):
 # nothing here does generic model introspection or attribute lookup by
 # arbitrary string, so a bad/malicious JSON blob can't reach into anything
 # beyond what's defined here.
-def _band_count(user):
-    # Band membership isn't a separate table — a user is "in" a band by
-    # occupying one of its four role FKs directly on Band.
-    from apps.bands.models import Band
+def _jam_session_count(user):
+    # JamSession membership isn't a separate table — a user is "in" a jam session by
+    # occupying one of its four role FKs directly on JamSession.
+    from apps.jam_sessions.models import JamSession
 
     return (
-        Band.objects.filter(
+        JamSession.objects.filter(
             Q(vokalis=user) | Q(gitaris=user) | Q(bassist=user) | Q(drummer=user)
         )
         .distinct()
@@ -62,7 +62,7 @@ FIELD_RESOLVERS = {
     "alatmusik_utama": lambda user: getattr(user, "alatmusik_utama", None),
     "is_staff": lambda user: bool(getattr(user, "is_staff", False)),
     "is_superuser": lambda user: bool(getattr(user, "is_superuser", False)),
-    "band_count": _band_count,
+    "jam_session_count": _jam_session_count,
     "days_since_signup": _days_since_signup,
 }
 

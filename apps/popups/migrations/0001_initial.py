@@ -22,7 +22,7 @@ class Migration(migrations.Migration):
                 ('body', models.TextField()),
                 ('image_url', models.URLField(blank=True)),
                 ('cta_text', models.CharField(blank=True, max_length=50)),
-                ('cta_action', models.CharField(blank=True, help_text='Deep link or route the app should navigate to, e.g. /bands', max_length=200)),
+                ('cta_action', models.CharField(blank=True, help_text='Deep link or route the app should navigate to, e.g. /jam-sessions', max_length=200)),
                 ('popup_type', models.CharField(choices=[('info', 'Info'), ('ad', 'Ad'), ('announcement', 'Announcement')], default='info', max_length=20)),
                 ('priority', models.PositiveIntegerField(default=0, help_text='Higher shows first if multiple popups qualify at once')),
                 ('active_from', models.DateTimeField(blank=True, null=True)),

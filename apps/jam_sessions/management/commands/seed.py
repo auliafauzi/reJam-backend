@@ -1,7 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
-# from apps.bands.models import Band, Conversation
-from apps.bands.models import Band, Conversation, Genre, Instrument
+from apps.jam_sessions.models import JamSession, Conversation, Genre, Instrument
 from apps.messaging.models import Message
 
 User = get_user_model()
@@ -47,7 +46,7 @@ class Command(BaseCommand):
             david.save()
             self.stdout.write("  Created user: david / david123")
 
-        # Band admin accounts
+        # JamSession admin accounts
         admin_ballads, _ = User.objects.get_or_create(
             username="admin_ballads",
             defaults={
@@ -87,8 +86,8 @@ class Command(BaseCommand):
             admin_silhoutte.set_password("admin123")
             admin_silhoutte.save()
 
-        # ── Bands ──────────────────────────────────────────────
-        ballads, _ = Band.objects.get_or_create(
+        # ── JamSessions ───────────────────────────────────────
+        ballads, _ = JamSession.objects.get_or_create(
             nama="The Ballads",
             defaults={
                 "genre": ["Pop", "Rock"],
@@ -102,7 +101,7 @@ class Command(BaseCommand):
             },
         )
 
-        tiger, _ = Band.objects.get_or_create(
+        tiger, _ = JamSession.objects.get_or_create(
             nama="Flying Tiger",
             defaults={
                 "genre": ["Indie Rock"],
@@ -115,7 +114,7 @@ class Command(BaseCommand):
             },
         )
 
-        silhoutte, _ = Band.objects.get_or_create(
+        silhoutte, _ = JamSession.objects.get_or_create(
             nama="Silhoutte",
             defaults={
                 "genre": ["Jazz", "Fusion"],
@@ -148,9 +147,9 @@ class Command(BaseCommand):
             ]),
         ]
 
-        for band, admin_user, invitee, role, messages in seed_data:
+        for jam_session, admin_user, invitee, role, messages in seed_data:
             conv, conv_created = Conversation.objects.get_or_create(
-                band=band, user=invitee,
+                jam_session=jam_session, user=invitee,
                 defaults={"invited_role": role, "has_replied": False},
             )
             if conv_created:
@@ -158,9 +157,9 @@ class Command(BaseCommand):
                     Message.objects.create(
                         conversation=conv,
                         sender=admin_user,
-                        from_band=True,
+                        from_session_manager=True,
                         text=text,
                     )
-            self.stdout.write(f"  Seeded conversation: {band.nama} ↔ {invitee.username}")
+            self.stdout.write(f"  Seeded conversation: {jam_session.nama} ↔ {invitee.username}")
 
         self.stdout.write(self.style.SUCCESS("✅ Seed complete!"))
