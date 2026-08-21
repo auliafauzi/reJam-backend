@@ -9,6 +9,14 @@ User = get_user_model()
 class Command(BaseCommand):
     help = "Seed the database with sample rejam data"
 
+    def add_arguments(self, parser):
+        # Kept for parity with docker-compose.yml (`seed --no-input || true`).
+        parser.add_argument(
+            "--no-input",
+            action="store_true",
+            help="Accepted for compatibility; seeding is non-interactive.",
+        )
+
     def handle(self, *args, **options):
         # ── Genres ────────────────────────────────────────────
         genres = ["Indie Rock", "Jazz", "Funk", "Akustik", "Pop", "Metal", "Blues", "Rock", "Fusion"]

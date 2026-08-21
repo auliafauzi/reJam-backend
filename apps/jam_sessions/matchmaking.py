@@ -4,7 +4,6 @@ from django.contrib.auth import get_user_model
 
 
 User = get_user_model()
-superadmin = User.objects.filter(is_superuser=True).first()
 
 # Maps jam session role fields to instrument keywords users might have
 ROLE_INSTRUMENT_MAP = {
@@ -90,6 +89,9 @@ def send_invitation(jam_session, user, role):
         invited_role=role,
         status="pending",
     )
+
+    # Resolve the superadmin sender lazily (avoids DB query at import time)
+    superadmin = User.objects.filter(is_superuser=True).first()
 
     templates = MessageTemplate.objects.filter(scenario="invitation").order_by("order")
     for template in templates:
